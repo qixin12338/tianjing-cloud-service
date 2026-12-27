@@ -1,0 +1,157 @@
+{
+  "BuildGridDefinitionFromRaster": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_GRIDDEFINITION'], 附件=1",
+    "seconds": 6.69
+  },
+  "CalculateGridDefinitionFromRasterIntersection": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_GRIDDEFINITION'], 附件=1",
+    "seconds": 9.48
+  },
+  "CalculateGridDefinitionFromRasterUnion": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_GRIDDEFINITION'], 附件=1",
+    "seconds": 9.44
+  },
+  "CalculateQUACGainOffset": {
+    "status": "passed",
+    "detail": "输出字段=['BBL', 'GAIN', 'OFFSET'], 附件=1",
+    "seconds": 11.21
+  },
+  "CalculateRasterThreshold": {
+    "status": "passed",
+    "detail": "输出字段=['THRESHOLD'], 附件=1",
+    "seconds": 7.16
+  },
+  "ConvertGeographicToMapCoordinates": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_COORDINATE'], 附件=1",
+    "seconds": 14.46
+  },
+  "ConvertMapToGeographicCoordinates": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_COORDINATE'], 附件=1",
+    "seconds": 16.71
+  },
+  "ConvertMapToPixelCoordinates": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_COORDINATE'], 附件=1",
+    "seconds": 18.35
+  },
+  "ConvertPixelToMapCoordinates": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_COORDINATE'], 附件=1",
+    "seconds": 21.48
+  },
+  "CreateSubrectsFromDistance": {
+    "status": "passed",
+    "detail": "输出字段=['SUBRECTS', 'SUBRECT_NAMES'], 附件=1",
+    "seconds": 9.12
+  },
+  "CreateSubrectsFromPixels": {
+    "status": "passed",
+    "detail": "输出字段=['SUBRECTS', 'SUBRECT_NAMES'], 附件=1",
+    "seconds": 9.78
+  },
+  "CreateSubrectsFromTileCount": {
+    "status": "passed",
+    "detail": "输出字段=['SUBRECTS', 'SUBRECT_NAMES'], 附件=1",
+    "seconds": 10.12
+  },
+  "DirectionalKernel": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_KERNEL'], 附件=1",
+    "seconds": 11.24
+  },
+  "ExtractColumnFromArray": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_Column'], 附件=1",
+    "seconds": 8.94
+  },
+  "ExtractRowFromArray": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_ROW'], 附件=1",
+    "seconds": 5.65
+  },
+  "GaussianHighPassKernel": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_KERNEL'], 附件=1",
+    "seconds": 10.54
+  },
+  "GaussianLowPassKernel": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_KERNEL'], 附件=1",
+    "seconds": 8.96
+  },
+  "GenerateIndexArray": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_ARRAY'], 附件=1",
+    "seconds": 7.97
+  },
+  "GetColorSlices": {
+    "status": "passed",
+    "detail": "输出字段=['COLORS', 'RANGES'], 附件=1",
+    "seconds": 6.36
+  },
+  "GetColorTable": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_COLOR_TABLE'], 附件=1",
+    "seconds": 6.79
+  },
+  "GetVersion": {
+    "status": "passed",
+    "detail": "输出字段=['CROP_SCIENCE_VERSION', 'DEEP_LEARNING_VERSION', 'ENVI_API_VERSION', 'ENVI_VERSION', 'IDL_VERSION', 'SARSCAPE_VERSION'], 附件=1",
+    "seconds": 11.9
+  },
+  "HighPassKernel": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_KERNEL'], 附件=1",
+    "seconds": 7.96
+  },
+  "LaplacianKernel": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_KERNEL'], 附件=1",
+    "seconds": 7.81
+  },
+  "LowPassKernel": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_KERNEL'], 附件=1",
+    "seconds": 7.92
+  },
+  "QuerySpectralIndices": {
+    "status": "passed",
+    "detail": "输出字段=['AVAILABLE_INDICES'], 附件=1",
+    "seconds": 9.13
+  },
+  "RasterHistogram": {
+    "status": "passed",
+    "detail": "输出字段=['OUTPUT_BINSIZE', 'OUTPUT_COUNTS', 'OUTPUT_MAX', 'OUTPUT_MIN', 'OUTPUT_NBINS'], 附件=1",
+    "seconds": 7.9
+  },
+  "RasterMetadataItem": {
+    "status": "passed",
+    "detail": "输出字段=['VALUE'], 附件=1",
+    "seconds": 13.11
+  },
+  "RasterProperties": {
+    "status": "passed",
+    "detail": "输出字段=['DATA_TYPE_CODE', 'DATA_TYPE_NAME', 'NBANDS', 'NCOLUMNS', 'NROWS', 'SPATIAL_REFERENCE'], 附件=1",
+    "seconds": 7.91
+  },
+  "RasterStatistics": {
+    "status": "passed",
+    "detail": "输出字段=['CORRELATION', 'COVARIANCE', 'EIGENVALUES', 'EIGENVECTORS', 'MAX', 'MEAN', 'MIN', 'NPIXELS', 'STDDEV'], 附件=2",
+    "seconds": 8.01
+  },
+  "SpectralSubspaceBackgroundStatistics": {
+    "status": "passed",
+    "detail": "输出字段=['COVARIANCE', 'EIGENVALUES', 'MEAN'], 附件=1",
+    "seconds": 7.87
+  },
+  "TrainingClassificationStatistics": {
+    "status": "passed",
+    "detail": "输出字段=['CLASS_COLORS', 'CLASS_NAMES', 'CLASS_PIXEL_COUNT', 'COVARIANCE', 'MEAN', 'STDDEV'], 附件=2",
+    "seconds": 8.94
+  }
+}

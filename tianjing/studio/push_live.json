@@ -1,0 +1,7 @@
+{
+  "FilterTiePointsByPushbroomModel": {
+    "status": "passed",
+    "detail": "GF1 RPC 512px · 原版 ENVI FilterTiePointsByPushbroomModel 执行成功，阈值 10.0，生成 1 个文件 · files=['pushbroom_filtered.pts']",
+    "seconds": 10.7
+  }
+}

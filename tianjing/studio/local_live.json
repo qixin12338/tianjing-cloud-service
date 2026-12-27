@@ -1,0 +1,17 @@
+{
+  "RunTask": {
+    "status": "alternative",
+    "detail": "受控白名单通过: GetVersion, LowPassKernel; 非白名单已拒绝",
+    "seconds": 14.62
+  },
+  "ExportLayersToTIFFDuBatch": {
+    "status": "alternative",
+    "detail": "替代实现：原版依赖桌面显示图层，已用原版 ExportRasterToTIFF 逐景导出 2 个 GeoTIFF 维度=[[16, 16, 3], [16, 16, 3]]",
+    "seconds": 10.71
+  },
+  "DownloadOSMVectors": {
+    "status": "alternative",
+    "detail": "公开小范围 Overpass 下载成功（不上传用户文件）：要素数=37",
+    "seconds": 1.65
+  }
+}

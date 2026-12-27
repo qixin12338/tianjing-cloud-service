@@ -1,0 +1,7 @@
+{
+  "RadarBackscatter": {
+    "status": "alternative",
+    "detail": "已按备用公式计算 sigma0（amplitude，20*log10(DN)+(-83.0) dB），有效像元 896，掩膜像元 128；振幅/功率数值校验与掩膜/CRS/Transform均通过；原版反馈：ENVI 原版 RadarBackscatter 未生成成果: 所选文件不是有效的传感器类型。",
+    "seconds": 5.053
+  }
+}

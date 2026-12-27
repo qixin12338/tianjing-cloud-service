@@ -1,0 +1,20 @@
+{
+  "ENVIChinaFY3MERSI": {
+    "status": "alternative",
+    "detail": "原版未通过已走备用提取（未定标）：子数据集=NOMChannel01，可选=['NOMChannel01', 'NOMChannel02']，尺寸=8x8",
+    "seconds": 4.903,
+    "substituted_with": "rasterio_subdataset_raw_extract"
+  },
+  "ENVIChinaFY3VIRR": {
+    "status": "alternative",
+    "detail": "原版未通过已走备用提取（未定标）：子数据集=NOMChannel02，可选=['NOMChannel01', 'NOMChannel02']，尺寸=8x8",
+    "seconds": 4.907,
+    "substituted_with": "rasterio_subdataset_raw_extract"
+  },
+  "ENVIChinaFY4AGRI": {
+    "status": "alternative",
+    "detail": "原版未通过已走备用提取（未定标）：子数据集=NOMChannel01，可选=['NOMChannel01', 'NOMChannel02']，尺寸=8x8",
+    "seconds": 4.846,
+    "substituted_with": "rasterio_subdataset_raw_extract"
+  }
+}

@@ -1,0 +1,45 @@
+{
+    "name": "RadarBackscatter",
+    "base_class": "ENVITaskFromVirtualRaster",
+    "routine": "ENVIRadarBackscatterRaster",
+    "display_name": "ALOS 雷达后向散射 - Radar Backscatter",
+    "description": "This task calibrates a radar amplitude raster to sigma nought backscatter, in decibels. It currently works with ALOS-1 or ALOS-2 PALSAR Level-1.5, 2.5, and 3.1 data.",
+    "schema": "envitask_3.3",
+    "tags": [
+        "ENVI",
+        "Radar"
+    ],
+    "revision": "1.1.0",
+    "parameters": [
+        {
+            "name": "INPUT_RASTER",
+            "display_name": "输入栅格",
+            "type": "ENVIRaster",
+            "direction": "INPUT",
+            "required": true,
+            "description": "Specify a radar amplitude raster on which to apply the backscatter calibration."
+        },
+        {
+            "name": "OUTPUT_RASTER_URI",
+            "keyword": "OUT_FILENAME",
+            "display_name": "输出栅格文件",
+            "type": "ENVIVirtualizableURI",
+            "direction": "INPUT",
+            "required": false,
+            "description": "Specify a string with the fully qualified filename and path to export the associated OUTPUT_RASTER. If you set this property to an asterisk symbol (*), the output raster will be virtual and not written to disk. If you do not specify this property, or set it to an exclamation symbol (!), a temporary file will be created.",
+            "auto_extension": ".dat",
+            "fold_case": true,
+            "is_temporary": true
+        },
+        {
+            "name": "OUTPUT_RASTER",
+            "keyword": "OUT_FILENAME",
+            "display_name": "输出栅格",
+            "type": "ENVIRaster",
+            "direction": "OUTPUT",
+            "required": true,
+            "description": "This is a reference to the output backscatter raster.",
+            "uri_param": "OUTPUT_RASTER_URI"
+        }
+    ]
+}

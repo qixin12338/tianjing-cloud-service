@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tianjing-cloud-service
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: TJ_PUBLIC_HOST
+        value: tianjing.netlify.app
+      - key: TJ_DATA_REPO
+        value: gugugg/tianjing-private-data
+      - key: HF_TOKEN
+        sync: false

@@ -1,0 +1,110 @@
+{
+  "subset": {
+    "status": "passed",
+    "cases": 1,
+    "seconds": 0.0343,
+    "detail": "内置算法 1 组样例完成并读回栅格"
+  },
+  "ndvi": {
+    "status": "passed",
+    "cases": 1,
+    "seconds": 0.0178,
+    "detail": "内置算法 1 组样例完成并读回栅格"
+  },
+  "gain": {
+    "status": "passed",
+    "cases": 1,
+    "seconds": 0.0252,
+    "detail": "内置算法 1 组样例完成并读回栅格"
+  },
+  "band_math": {
+    "status": "passed",
+    "cases": 1,
+    "seconds": 0.0194,
+    "detail": "内置算法 1 组样例完成并读回栅格"
+  },
+  "spectral_index": {
+    "status": "passed",
+    "cases": 18,
+    "seconds": 0.3133,
+    "detail": "内置算法 18 组样例完成并读回栅格"
+  },
+  "radiometric_builtin": {
+    "status": "passed",
+    "cases": 1,
+    "seconds": 0.0253,
+    "detail": "内置算法 1 组样例完成并读回栅格"
+  },
+  "dos_atmospheric": {
+    "status": "passed",
+    "cases": 1,
+    "seconds": 0.0192,
+    "detail": "内置算法 1 组样例完成并读回栅格"
+  },
+  "pca": {
+    "status": "passed",
+    "cases": 1,
+    "seconds": 0.0185,
+    "detail": "内置算法 1 组样例完成并读回栅格"
+  },
+  "stretch": {
+    "status": "passed",
+    "cases": 4,
+    "seconds": 0.0784,
+    "detail": "内置算法 4 组样例完成并读回栅格"
+  },
+  "filter_builtin": {
+    "status": "passed",
+    "cases": 12,
+    "seconds": 0.3233,
+    "detail": "内置算法 12 组样例完成并读回栅格"
+  },
+  "unsupervised_classify": {
+    "status": "passed",
+    "cases": 2,
+    "seconds": 0.046,
+    "detail": "内置算法 2 组样例完成并读回栅格"
+  },
+  "supervised_classify": {
+    "status": "passed",
+    "cases": 4,
+    "seconds": 0.1306,
+    "detail": "内置算法 4 组样例完成并读回栅格"
+  },
+  "classification_post": {
+    "status": "passed",
+    "cases": 1,
+    "seconds": 0.0186,
+    "detail": "内置算法 1 组样例完成并读回栅格"
+  },
+  "threshold_mask": {
+    "status": "passed",
+    "cases": 1,
+    "seconds": 0.0192,
+    "detail": "内置算法 1 组样例完成并读回栅格"
+  },
+  "reproject_resample": {
+    "status": "passed",
+    "cases": 1,
+    "seconds": 0.0486,
+    "detail": "内置算法 1 组样例完成并读回栅格"
+  },
+  "pansharpen_builtin": {
+    "status": "passed",
+    "cases": 3,
+    "seconds": 0.1155,
+    "detail": "内置算法 3 组样例完成并读回栅格"
+  },
+  "change_builtin": {
+    "status": "passed",
+    "cases": 3,
+    "seconds": 0.1005,
+    "detail": "内置算法 3 组样例完成并读回栅格"
+  },
+  "layer_stack_builtin": {
+    "status": "passed",
+    "cases": 2,
+    "seconds": 0.0751,
+    "detail": "内置算法 2 组样例完成并读回栅格"
+  }
+}

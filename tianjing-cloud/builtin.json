@@ -1,0 +1,183 @@
+{
+  "subset": {
+    "title": "裁剪与波段组合",
+    "description": "选择一幅影像。bands 波段列表 window 裁剪窗口 [x0,y0,w,h]",
+    "defaults": {},
+    "min_files": 1,
+    "max_files": 1
+  },
+  "ndvi": {
+    "title": "归一化植被指数",
+    "description": "选择一幅影像。bands 波段列表（近红外,红）",
+    "defaults": {},
+    "min_files": 1,
+    "max_files": 1
+  },
+  "gain": {
+    "title": "增益和偏移",
+    "description": "选择一幅影像。gain 增益系数 offset 偏移量",
+    "defaults": {
+      "gain": 1.0,
+      "offset": 0.0
+    },
+    "min_files": 1,
+    "max_files": 1
+  },
+  "band_math": {
+    "title": "波段运算",
+    "description": "选择一幅影像。expression 运算表达式 output_dtype 输出数据类型",
+    "defaults": {
+      "expression": "(b4-b3)/(b4+b3)",
+      "output_dtype": "float32"
+    },
+    "min_files": 1,
+    "max_files": 1
+  },
+  "spectral_index": {
+    "title": "多光谱指数",
+    "description": "选择一幅影像。index 指数类型 nir_band 近红外波段号 red_band 红光波段号 green_band 绿光波段号 blue_band 蓝光波段号 swir1_band 短波红外1波段号 swir2_band 短波红外2波段号 rededge_band 红边波段号（NDRE）",
+    "defaults": {
+      "index": "NDVI",
+      "nir_band": 4,
+      "red_band": 3,
+      "green_band": 2,
+      "blue_band": 1,
+      "swir1_band": 5,
+      "swir2_band": 6,
+      "rededge_band": 4
+    },
+    "min_files": 1,
+    "max_files": 1
+  },
+  "radiometric_builtin": {
+    "title": "多波段辐射定标与表观反射率",
+    "description": "选择一幅影像。mode 定标模式 gains 波段增益（逗号分隔） offsets 波段偏移（逗号分隔） solar_elevation 太阳高度角（度）",
+    "defaults": {
+      "mode": "radiance",
+      "gains": "1",
+      "offsets": "0",
+      "solar_elevation": 45.0
+    },
+    "min_files": 1,
+    "max_files": 1
+  },
+  "dos_atmospheric": {
+    "title": "暗像元大气校正 DOS",
+    "description": "选择一幅影像。percentile 暗像元分位数（%） scale_out 输出缩放",
+    "defaults": {
+      "percentile": 1.0,
+      "scale_out": "float_0_1"
+    },
+    "min_files": 1,
+    "max_files": 1
+  },
+  "pca": {
+    "title": "主成分分析 PCA",
+    "description": "选择一幅影像。n_components 保留主成分数",
+    "defaults": {
+      "n_components": 3
+    },
+    "min_files": 1,
+    "max_files": 1
+  },
+  "stretch": {
+    "title": "辐射拉伸增强",
+    "description": "选择一幅影像。method 拉伸方式 output_dtype 输出数据类型",
+    "defaults": {
+      "method": "percent_2_98",
+      "output_dtype": "uint8"
+    },
+    "min_files": 1,
+    "max_files": 1
+  },
+  "filter_builtin": {
+    "title": "卷积与形态学滤波",
+    "description": "选择一幅影像。mode 滤波算子 kernel_size 窗口大小",
+    "defaults": {
+      "mode": "mean",
+      "kernel_size": "3"
+    },
+    "min_files": 1,
+    "max_files": 1
+  },
+  "unsupervised_classify": {
+    "title": "非监督分类",
+    "description": "选择一幅影像。method 聚类算法 n_classes 类别数量",
+    "defaults": {
+      "method": "kmeans",
+      "n_classes": 4
+    },
+    "min_files": 1,
+    "max_files": 1
+  },
+  "supervised_classify": {
+    "title": "监督分类",
+    "description": "首个文件为影像，第二个为训练样本。method 分类器 field 类别字段名（留空自动识别） n_trees 决策树数量（随机森林） max_depth 最大树深（随机森林）",
+    "defaults": {
+      "method": "min_distance",
+      "n_trees": 7,
+      "max_depth": 6
+    },
+    "min_files": 2,
+    "max_files": 2
+  },
+  "classification_post": {
+    "title": "分类后处理平滑与去碎斑",
+    "description": "选择一幅影像。kernel_size 平滑窗口大小 min_patch_size 最小图斑像元数",
+    "defaults": {
+      "kernel_size": "3",
+      "min_patch_size": 4
+    },
+    "min_files": 1,
+    "max_files": 1
+  },
+  "threshold_mask": {
+    "title": "波段阈值分割与掩膜",
+    "description": "选择一幅影像。band 目标波段号 min_val 最小值 max_val 最大值 mode 输出模式",
+    "defaults": {
+      "band": 1,
+      "min_val": -1e+30,
+      "max_val": 1e+30,
+      "mode": "binary"
+    },
+    "min_files": 1,
+    "max_files": 1
+  },
+  "reproject_resample": {
+    "title": "重投影与重采样",
+    "description": "选择一幅影像。target_epsg 目标 EPSG 代码 pixel_size 目标像元大小（0为保持） resampling 重采样方法",
+    "defaults": {
+      "pixel_size": 0,
+      "resampling": "bilinear"
+    },
+    "min_files": 1,
+    "max_files": 1
+  },
+  "pansharpen_builtin": {
+    "title": "全色锐化融合",
+    "description": "按顺序选择两幅影像。method 融合算法",
+    "defaults": {
+      "method": "brovey"
+    },
+    "min_files": 2,
+    "max_files": 2
+  },
+  "change_builtin": {
+    "title": "双时相变化检测",
+    "description": "按顺序选择两幅影像。mode 检测方法",
+    "defaults": {
+      "mode": "difference"
+    },
+    "min_files": 2,
+    "max_files": 2
+  },
+  "layer_stack_builtin": {
+    "title": "波段叠加与影像镶嵌",
+    "description": "按顺序选择两幅影像。mode 操作类型",
+    "defaults": {
+      "mode": "band_stack"
+    },
+    "min_files": 2,
+    "max_files": 2
+  }
+}

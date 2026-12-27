@@ -1,0 +1,67 @@
+{
+  "ui_menu:ToolBars/Zoom/ZoomIn": {
+    "status": "passed",
+    "detail": "zoom -> 125%",
+    "seconds": 0.03
+  },
+  "ui_menu:ToolBars/Zoom/ZoomOut": {
+    "status": "passed",
+    "detail": "zoom -> 100%",
+    "seconds": 0.02
+  },
+  "ui_menu:ToolBars/Zoom/ZoomFull": {
+    "status": "passed",
+    "detail": "reset -> 100%",
+    "seconds": 0.05
+  },
+  "ui_menu:ToolBars/Manipulators/ViewPan": {
+    "status": "passed",
+    "detail": "drag pan ok",
+    "seconds": 0.07
+  },
+  "ui_menu:ToolBars/Manipulators/ViewCrosshair": {
+    "status": "passed",
+    "detail": "像元(59,44) = [5439, 5539, 5639, 5739]",
+    "seconds": 0.08
+  },
+  "ui_menu:ToolBars/File/ChipFromDisplay": {
+    "status": "passed",
+    "detail": "TJ_view_1798338304695.png",
+    "seconds": 1.03
+  },
+  "ui_menu:Menus/Views/OneView": {
+    "status": "passed",
+    "detail": "single view ok",
+    "seconds": 0.04
+  },
+  "ctx_layermgr:ContextMenus/ViewGroup/TurnAllOff": {
+    "status": "passed",
+    "detail": "layer hidden",
+    "seconds": 0.06
+  },
+  "ctx_layermgr:ContextMenus/ViewGroup/TurnAllOn": {
+    "status": "passed",
+    "detail": "layer shown",
+    "seconds": 0.02
+  },
+  "ui_menu:Menus/Display/ViewSwipe": {
+    "status": "passed",
+    "detail": "swipe view ok",
+    "seconds": 0.2
+  },
+  "ui_menu:Menus/Views/TwoVerticalViews": {
+    "status": "passed",
+    "detail": "split view ok",
+    "seconds": 0.03
+  },
+  "ui_menu:ToolBars/Manipulators/ViewZoom": {
+    "status": "passed",
+    "detail": "清单缩放 125%",
+    "seconds": 0.1
+  },
+  "ui_menu:Menus/File/ExportViewTo/ExportViewToImage": {
+    "status": "passed",
+    "detail": "已校验 PNG",
+    "seconds": 1.15
+  }
+}

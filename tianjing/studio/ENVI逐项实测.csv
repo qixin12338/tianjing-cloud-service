@@ -1,0 +1,267 @@
+﻿验证结果,模板标识,当前功能,工作台入口,耗时（秒）,记录
+替代已测,DownloadOSMVectors,下载 OpenStreetMap 矢量,已接入,1.65,公开小范围 Overpass 下载成功（不上传用户文件）：要素数=37
+替代已测,ENVIChinaFY3MERSI,Open FY3 MERSI,已接入,4.903,"原版未通过已走备用提取（未定标）：子数据集=NOMChannel01，可选=['NOMChannel01', 'NOMChannel02']，尺寸=8x8 原版任务定义已核对，缺少匹配产品，原版产品未验证。"
+替代已测,ENVIChinaFY3VIRR,Open FY3 VIRR,已接入,4.907,"原版未通过已走备用提取（未定标）：子数据集=NOMChannel02，可选=['NOMChannel01', 'NOMChannel02']，尺寸=8x8 原版任务定义已核对，缺少匹配产品，原版产品未验证。"
+替代已测,ENVIChinaFY4AGRI,Open FY-4 AGRI,已接入,4.846,"原版未通过已走备用提取（未定标）：子数据集=NOMChannel01，可选=['NOMChannel01', 'NOMChannel02']，尺寸=8x8 原版任务定义已核对，缺少匹配产品，原版产品未验证。"
+替代已测,ExportLayersToTIFFDuBatch,Export Layers To TIFF Batch Task,已接入,10.71,"替代实现：原版依赖桌面显示图层，已用原版 ExportRasterToTIFF 逐景导出 2 个 GeoTIFF 维度=[[16, 16, 3], [16, 16, 3]]"
+替代已测,NNDiffuseBatchforLandsatDuBatch,NNDiffuse for Landsat Batch Task,已接入,5.35,"替代实现：未提供 Landsat *_MTL.txt 产品包，已使用用户直接提供的多光谱+全色影像调用原版 NNDiffusePanSharpening 完成融合（256×256×4）。 | original: NNDiffuseBatchforLandsatDuBatch 需要完整 Landsat *_MTL.txt 产品包；已提供多光谱+全色直连替代。 | files=['landsat_nn_alt.dat', 'landsat_nn_alt.hdr'] dims=[[256, 256, 4]] 原版任务定义已核对，缺少匹配产品，原版产品未验证。"
+替代已测,PanSharpening4ServerDuBatch,Pan Sharpening for Server Batch Task,已接入,12.59,"替代实现：原版批处理不可用，已改用原版 NNDiffusePanSharpening 完成单景融合（256×256×4）。 | original: Keyword DISPLAY_RESULT not allowed in call to: PANSHARPENING4SERVERDUBATCH | files=['fused.dat', 'fused.hdr'] dims=[[256, 256, 4]]"
+替代已测,RadarBackscatter,ALOS 雷达后向散射,已接入,5.053,已按备用公式计算 sigma0（amplitude，20*log10(DN)+(-83.0) dB），有效像元 896，掩膜像元 128；振幅/功率数值校验与掩膜/CRS/Transform均通过；原版反馈：ENVI 原版 RadarBackscatter 未生成成果: 所选文件不是有效的传感器类型。 原版任务定义已核对，缺少匹配产品，原版产品未验证。
+替代已测,RandomForestClassifyRasterBatch,RandomForestClassifyRasterBatch,已接入,18.18,原版批处理依赖桌面 widget 无法无头直接运行：WIDGET_INFO: Invalid widget identifier: 0. 工作台改用原版单景任务逐景处理，两景实测通过。
+田镜本地通过,RegisterRasterWithGeoServer,发布到田镜影像图层,已接入,1.87,田镜本地发布与重启回读通过 · GeoTIFF、瓦片与隐藏
+田镜本地通过,RegisterVectorWithGeoServer,发布到田镜矢量图层,已接入,1.87,田镜本地发布与重启回读通过 · GeoJSON、中文属性、撤下与恢复
+替代已测,RunTask,运行任务,已接入,14.62,"受控白名单通过: GetVersion, LowPassKernel; 非白名单已拒绝"
+田镜本地通过,UploadVectorToArcGISPortal,发布到田镜项目成果库,已接入,1.87,田镜本地发布与重启回读通过 · 文件下载逐字节一致
+通过,ASCIIToROI,转换 ASCII 列数据为 ROI,已接入,12.484,ASCIIToROI 执行完成，输出 1 个文件
+通过,ASCIIToVector,转换 ASCII 列数据为矢量,已接入,7.455,ASCIIToVector 执行完成，输出 4 个文件
+通过,AdditiveLeeAdaptiveFilter,Lee 自适应滤波（加性）,已接入,8.07,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=23921B"
+通过,AdditiveMultiplicativeLeeAdaptiveFilter,Lee 自适应滤波（加乘）,已接入,8.09,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=274 size=23124B"
+通过,ApplyGainOffset,应用增益和偏移,已接入,7.67,ok 128x128x4 float64 crs=EPSG:32650 size=120954B
+通过,ApplyGainOffsetToExamples,Apply Gain and Offset to Examples,已接入,49.9,"['OUTPUT_GAIN', 'OUTPUT_OFFSET', 'OUTPUT_EXAMPLES'] [('.epo', 138364)]"
+通过,AutoChangeThresholdClassification,自动阈值变化检测,已接入,7.69,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=2798B"
+通过,BandMathDuBatch,Band Math Batch Task,已接入,15.15,"ok 128x128x1 int32 crs=EPSG:32650,uniq=180 size=28587B"
+通过,BinaryAutomaticThresholdRaster,自动阈值二值化栅格,已接入,8.99,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=1098B"
+通过,BinaryGTThresholdRaster,大于阈值二值化栅格,已接入,9.1,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=3261B"
+通过,BinaryLTThresholdRaster,小于阈值二值化栅格,已接入,6.84,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=3103B"
+通过,BinaryMorphologicalFilter,二值形态学滤波,已接入,7.2,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=568B"
+通过,BitErrorAdaptiveFilter,位误差自适应滤波,已接入,7.01,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=290 size=18776B"
+通过,BufferZone,缓冲区,已接入,7.17,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=84 size=3532B"
+通过,BuildBandStack,同维波段组合,已接入,7.33,ok 128x128x8 uint16 crs=EPSG:32650 size=189152B
+通过,BuildGridDefinitionFromRaster,由栅格构建网格定义,已接入,6.69,"输出字段=['OUTPUT_GRIDDEFINITION'], 附件=1"
+通过,BuildIrregularGridMetaspatialRaster,为空间组合栅格构建不规则网格,已接入,7.57,ok 256x128x4 uint16 crs=EPSG:32650 size=180719B
+通过,BuildLayerStack,波段组合,已接入,7.17,ok 128x128x8 uint16 crs=EPSG:32650 size=188960B
+通过,BuildMetaspatialRaster,构建空间组合栅格,已接入,7.16,ok 256x128x4 uint16 crs=EPSG:32650 size=180719B
+通过,BuildMosaicRaster,构建镶嵌栅格,已接入,6.96,ok 128x128x4 uint16 crs=EPSG:32650 size=92589B
+通过,BuildRasterSeries,构建栅格序列,已接入,8.511,"输出 4 个文件: buildrasterseries_out.series, scene1.tif, scene2.tif, buildrasterseries_report.json"
+通过,BuildTimeSeries,构建时间序列,已接入,6.256,"输出 6 个文件: buildtimeseries_out.series, scene1.dat, scene1.hdr, scene2.dat, scene2.hdr, buildtimeseries_report.json"
+通过,CalculateCloudMaskForProduct,基于 Fmask 算法计算云掩膜,已接入,10.1,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=2203B"
+通过,CalculateCloudMaskUsingFmask,计算云掩膜,已接入,9.35,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=2203B"
+通过,CalculateConfusionMatrixFromRaster,利用栅格计算混淆矩阵,已接入,44.76,CalculateConfusionMatrixFromRaster 完成，生成 1 个文件 ['OUTPUT_CONFUSION_MATRIX']
+通过,CalculateGridDefinitionFromRasterIntersection,计算栅格交集的网格定义,已接入,9.48,"输出字段=['OUTPUT_GRIDDEFINITION'], 附件=1"
+通过,CalculateGridDefinitionFromRasterUnion,计算栅格并集的网格定义,已接入,9.44,"输出字段=['OUTPUT_GRIDDEFINITION'], 附件=1"
+通过,CalculateQUACGainOffset,计算 QUAC 增益和偏移,已接入,11.21,"输出字段=['BBL', 'GAIN', 'OFFSET'], 附件=1"
+通过,CalculateRasterThreshold,计算栅格阈值,已接入,7.16,"输出字段=['THRESHOLD'], 附件=1"
+通过,CastRaster,转换栅格数据类型,已接入,7.37,ok 128x128x1 float32 crs=EPSG:32650 size=28235B
+通过,ChangeThresholdClassification,手动阈值变化检测,已接入,8.27,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=3262B"
+通过,ClassificationAggregation,分类聚合处理,已接入,7.02,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=3 size=2150B"
+通过,ClassificationClumping,分类聚类处理,已接入,7.1,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=4 size=2158B"
+通过,ClassificationSieving,分类过滤处理,已接入,6.86,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=4 size=2158B"
+通过,ClassificationSmoothing,分类平滑处理,已接入,6.95,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=3 size=2173B"
+通过,ClassificationToPixelROI,分类图像转为点 ROI,已接入,8.653,ClassificationToPixelROI 执行完成，输出 2 个文件
+通过,ClassificationToPolygonROI,分类图像转为多边形 ROI,已接入,6.555,ClassificationToPolygonROI 执行完成，输出 2 个文件
+通过,ClassificationToShapefile,分类图像转为矢量,已接入,10.877,ClassificationToShapefile 执行完成，输出 5 个文件
+通过,ClassifyRaster,Classify Raster,已接入,86.29,"ClassifyRaster 完成，生成 2 个文件 ['OUTPUT_RASTER', 'shape']"
+通过,ColorPointCloud,点云数据着色,已接入,28.054,ColorPointCloud 执行完成，输出 1 个文件
+通过,ColorSliceClassification,栅格密度分割,已接入,7.01,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=8 size=8553B"
+通过,ConvertGeographicToMapCoordinates,转换经纬度为地理坐标,已接入,14.46,"输出字段=['OUTPUT_COORDINATE'], 附件=1"
+通过,ConvertInterleave,转换存储顺序,已接入,6.93,ok 128x128x4 uint16 crs=EPSG:32650 size=92643B
+通过,ConvertInterleaveDuBatch,Convert Interleave Batch Task,已接入,7.04,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=23733B"
+通过,ConvertMapToGeographicCoordinates,转换地理坐标为经纬度,已接入,16.71,"输出字段=['OUTPUT_COORDINATE'], 附件=1"
+通过,ConvertMapToPixelCoordinates,转换地理坐标为像元坐标,已接入,18.35,"输出字段=['OUTPUT_COORDINATE'], 附件=1"
+通过,ConvertPixelToMapCoordinates,转换像元坐标为地理坐标,已接入,21.48,"输出字段=['OUTPUT_COORDINATE'], 附件=1"
+通过,CreateGradientDescentTrainer,Create a Gradient Descent Trainer,已接入,17.48,"['OUTPUT_TRAINER'] [('.epo', 3732)]"
+通过,CreateIterativeTrainer,Create an Iterative Trainer,已接入,15.88,"['OUTPUT_TRAINER'] [('.epo', 3584)]"
+通过,CreatePointCloud,创建点云数据,已接入,27.327,CreatePointCloud 执行完成，输出 1 个文件（含 19 个工程/子目录文件）
+通过,CreatePointCloudSubProject,创建点云数据子工程,已接入,21.248,CreatePointCloudSubProject 执行完成，输出 2 个文件（含 13 个工程/子目录文件）
+通过,CreateSVMClassifier,Create an SVM Classifier,已接入,14.75,"['OUTPUT_CLASSIFIER'] [('.epo', 4848)]"
+通过,CreateSoftmaxRegressionClassifier,Create a Softmax Regression Classifier,已接入,12.13,"['OUTPUT_CLASSIFIER'] [('.epo', 4464)]"
+通过,CreateSubrectsFromDistance,根据距离创建裁剪范围数组,已接入,9.12,"输出字段=['SUBRECTS', 'SUBRECT_NAMES'], 附件=1"
+通过,CreateSubrectsFromPixels,根据像元数创建裁剪范围数组,已接入,9.78,"输出字段=['SUBRECTS', 'SUBRECT_NAMES'], 附件=1"
+通过,CreateSubrectsFromROI,根据 ROI 创建裁剪范围数组,已接入,7.378,CreateSubrectsFromROI 执行完成，输出 1 个文件
+通过,CreateSubrectsFromTileCount,根据分块数创建裁剪范围数组,已接入,10.12,"输出字段=['SUBRECTS', 'SUBRECT_NAMES'], 附件=1"
+通过,CreateSubrectsFromVector,根据矢量创建裁剪范围数组,已接入,12.078,CreateSubrectsFromVector 执行完成，输出 4 个文件
+通过,DarkSubtractionCorrection,黑暗像元法大气校正,已接入,7.27,ok 128x128x4 uint16 crs=EPSG:32650 size=92535B
+通过,DataValuesMaskRaster,利用像元值掩膜栅格,已接入,8.04,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=23177B"
+通过,DiceRasterByDistance,通过距离切割栅格,已接入,7.16,ok 64x64x4 uint16 crs=EPSG:32650 size=27731B
+通过,DiceRasterByPixel,通过像元数量切割栅格,已接入,7.73,ok 64x64x4 uint16 crs=EPSG:32650 size=27731B
+通过,DiceRasterBySubrects,通过裁剪范围切割栅格,已接入,14.79,ok 64x64x4 uint16 crs=EPSG:32650 size=25857B 已验证首项虚拟栅格导出。
+通过,DiceRasterByTileCount,通过切片数量切割栅格,已接入,7.03,ok 64x64x4 uint16 crs=EPSG:32650 size=27731B
+通过,DiceRasterByVector,通过矢量切割栅格,已接入,6.94,ok 71x71x4 uint16 crs=EPSG:32650 size=32997B
+通过,DimensionalityExpansionRaster,波段扩展,已接入,6.76,ok 128x128x4 float32 crs=EPSG:32650 size=49465B
+通过,DimensionalityExpansionSpectralLibrary,波谱库维度扩展,已接入,5.567,"输出 3 个文件: expanded_speclib.hdr, expanded_speclib.sli, dimensionalityexpansionspectrallibrary_report.json"
+通过,DimensionsResampleRaster,栅格重采样,已接入,7.22,ok 64x64x4 uint16 crs=EPSG:32650 size=26740B
+通过,DirectionalFilter,定向滤波,已接入,8.42,"ok 128x128x1 int16 crs=EPSG:32650,uniq=710 size=25570B"
+通过,DirectionalKernel,定向滤波核,已接入,11.24,"输出字段=['OUTPUT_KERNEL'], 附件=1"
+通过,ENVI_Gram_Schmidt_Pan_Sharpening_Classic_Task,ENVI_Gram_Schmidt_Pan_Sharpening_Classic_Task,已接入,8.7,ok 256x256x4 uint16 crs=EPSG:32650 size=362850B
+通过,EditRasterMetadata,编辑栅格元数据,已接入,7.84,ok 128x128x4 uint16 crs=EPSG:32650 size=92643B
+通过,EnhancedFrostAdaptiveFilter,增强型 Frost 自适应滤波,已接入,7.68,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=261 size=19811B"
+通过,EnhancedLeeAdaptiveFilter,增强型 Lee 自适应滤波,已接入,7.86,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=260 size=20352B"
+通过,EqualizationStretchRaster,均衡化拉伸栅格,已接入,7.81,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=14 size=11155B"
+通过,EvaluateClassifier,Evaluate Classifier,已接入,18.45,"['OUTPUT_CONFUSION_MATRIX'] [('.epo', 4180)]"
+通过,ExportColorSlices,导出密度分割配置文件,已接入,11.86,"['file'] [('.dsr', 232)]"
+通过,ExportRasterToCADRG,导出栅格为 CADRG,已接入,23.93,ExportRasterToCADRG 完成，生成 3 个文件 ['OUTPUT_RASTER']
+通过,ExportRasterToENVI,导出为 ENVI,已接入,7.85,ok 128x128x3 uint8 crs=EPSG:32650 size=43029B
+通过,ExportRasterToNITF20,导出为 NITF 2.0,已接入,8.13,"ok 128x128x3 uint8 crs=PROJCS[""unnamed"",GEOGCS[""WGS 84"",DATUM[""WGS_1984"",SPHEROID[""WGS 84"",6378137,298.257223563,AUTHORITY[""EPSG"",""7030""]],AUTHORITY[""EPSG"",""6326""]],PRIMEM[""Greenwich"",0],UNIT[""degree"",0.0174532925199433,AUTHORITY[""EPSG"",""9122""]],AUTHORITY[""EPSG"",""4326""]],PROJECTION[""Transverse_Mercator""],PARAMETER[""latitude_of_origin"",0],PARAMETER[""central_meridian"",117],PARAMETER[""scale_factor"",0.996],PARAMETER[""false_easting"",500000],PARAMETER[""false_northing"",0],UNIT[""metre"",1,AUTHORITY[""EPSG"",""9001""]],AXIS[""Easting"",EAST],AXIS[""Northing"",NORTH]] size=44681B"
+通过,ExportRasterToNITF21,导出为 NITF 2.1,已接入,7.48,"ok 128x128x3 uint8 crs=PROJCS[""unnamed"",GEOGCS[""WGS 84"",DATUM[""WGS_1984"",SPHEROID[""WGS 84"",6378137,298.257223563,AUTHORITY[""EPSG"",""7030""]],AUTHORITY[""EPSG"",""6326""]],PRIMEM[""Greenwich"",0],UNIT[""degree"",0.0174532925199433,AUTHORITY[""EPSG"",""9122""]],AUTHORITY[""EPSG"",""4326""]],PROJECTION[""Transverse_Mercator""],PARAMETER[""latitude_of_origin"",0],PARAMETER[""central_meridian"",117],PARAMETER[""scale_factor"",0.996],PARAMETER[""false_easting"",500000],PARAMETER[""false_northing"",0],UNIT[""metre"",1,AUTHORITY[""EPSG"",""9001""]],AXIS[""Easting"",EAST],AXIS[""Northing"",NORTH]] size=45355B"
+通过,ExportRasterToNSIF10,导出为 NSIF 1.0,已接入,6.82,"ok 128x128x3 uint8 crs=PROJCS[""unnamed"",GEOGCS[""WGS 84"",DATUM[""WGS_1984"",SPHEROID[""WGS 84"",6378137,298.257223563,AUTHORITY[""EPSG"",""7030""]],AUTHORITY[""EPSG"",""6326""]],PRIMEM[""Greenwich"",0],UNIT[""degree"",0.0174532925199433,AUTHORITY[""EPSG"",""9122""]],AUTHORITY[""EPSG"",""4326""]],PROJECTION[""Transverse_Mercator""],PARAMETER[""latitude_of_origin"",0],PARAMETER[""central_meridian"",117],PARAMETER[""scale_factor"",0.996],PARAMETER[""false_easting"",500000],PARAMETER[""false_northing"",0],UNIT[""metre"",1,AUTHORITY[""EPSG"",""9001""]],AXIS[""Easting"",EAST],AXIS[""Northing"",NORTH]] size=45355B"
+通过,ExportRasterToPNG,导出为 PNG,已接入,7.11,ok 128x128x3 uint8 crs=EPSG:32650 size=41823B
+通过,ExportRasterToTIFF,导出为 TIFF,已接入,6.96,ok 128x128x3 uint8 crs=EPSG:32650 size=42803B
+通过,ExportRastersToDirectory,导出栅格到目录,已接入,7.18,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=23733B"
+通过,ExtractBandsFromRaster,从栅格提取波段,已接入,14.79,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=23773B 已验证首项虚拟栅格导出。"
+通过,ExtractColumnFromArray,提取数组列,已接入,8.94,"输出字段=['OUTPUT_Column'], 附件=1"
+通过,ExtractExamplesFromRaster,Extract Examples from Raster,已接入,0.0,"['OUTPUT_EXAMPLES'] [('.epo', 78780)]"
+通过,ExtractGeoJSONFromFile,从文件中提取 GeoJSON,已接入,8.636,ExtractGeoJSONFromFile 执行完成，输出 1 个文件
+通过,ExtractROIsFromFile,从文件中提取 ROIs,已接入,6.874,ExtractROIsFromFile 执行完成，输出 1 个文件
+通过,ExtractRasterFromFile,从文件中提取栅格,已接入,17.07,['OUTPUT_RASTER'] []
+通过,ExtractRastersFromRasterSeries,从栅格序列中提取栅格,已接入,19.632,"输出 4 个文件: input_2scene.series, scene1.tif, scene2.tif, extractrastersfromrasterseries_report.json"
+通过,ExtractRowFromArray,提取数组行,已接入,5.65,"输出字段=['OUTPUT_ROW'], 附件=1"
+通过,FXSegmentation,面向对象图像分割,已接入,7.26,"ok 128x128x1 int32 crs=EPSG:32650,uniq=280 size=8130B"
+通过,FeatureCountToROI,特征计数转为 ROI,已接入,7.367,FeatureCountToROI 执行完成，输出 1 个文件
+通过,FileSearchDuBatch,File Search Batch,已接入,17.89,['output_files'] []
+通过,FilterTiePointsByFundamentalMatrix,基于基础矩阵筛选连接点,已接入,31.98,"['OUTPUT_TIEPOINTS'] [('.pts', 9260)]"
+通过,FilterTiePointsByGlobalTransform,基于全局变换筛选连接点,已接入,18.16,"['OUTPUT_TIEPOINTS'] [('.pts', 9260)]"
+通过,FilterTiePointsByGlobalTransformWithOrthorectification,基于全局变换筛选用于正射校正的连接点,已接入,13.77,FilterTiePointsByGlobalTransformWithOrthorectification 完成，生成 1 个文件 (GF1 1024x1024 RPC + GMTED2010 DEM)
+通过,FilterTiePointsByPushbroomModel,基于推扫模型筛选连接点,已接入,10.7,GF1 RPC 512px · 原版 ENVI FilterTiePointsByPushbroomModel 执行成功，阈值 10.0，生成 1 个文件 · files=['pushbroom_filtered.pts']
+通过,FilterVector,矢量筛选,已接入,7.467,FilterVector 执行完成，输出 8 个文件
+通过,FirstOrderEntropyTexture,一阶熵纹理栅格,已接入,9.09,ok 128x128x1 float64 crs=EPSG:32650 size=16208B
+通过,FlatFieldCorrection,平场域法校正,已接入,7.41,ok 128x128x4 float32 crs=EPSG:32650 size=118603B
+通过,ForwardICATransform,正向 ICA 变换,已接入,9.4,ok 128x128x4 float32 crs=EPSG:32650 size=242494B
+通过,ForwardMNFTransform,正向 MNF 变换,已接入,9.38,ok 128x128x4 float32 crs=EPSG:32650 size=246854B
+通过,ForwardPCATransform,正向 PCA 变换,已接入,8.88,ok 128x128x4 float32 crs=EPSG:32650 size=246415B
+通过,FrostAdaptiveFilter,Frost 自适应滤波,已接入,8.85,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=256 size=19807B"
+通过,GammaAdaptiveFilter,Gamma 自适应滤波,已接入,10.4,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=260 size=20337B"
+通过,GaussianHighPassFilter,高斯高通滤波,已接入,10.37,"ok 128x128x1 int16 crs=EPSG:32650,uniq=37 size=14927B"
+通过,GaussianHighPassKernel,高斯高通滤波核,已接入,10.54,"输出字段=['OUTPUT_KERNEL'], 附件=1"
+通过,GaussianLowPassFilter,高斯低通滤波,已接入,11.54,"ok 128x128x1 int16 crs=EPSG:32650,uniq=310 size=23435B"
+通过,GaussianLowPassKernel,高斯低通滤波核,已接入,8.96,"输出字段=['OUTPUT_KERNEL'], 附件=1"
+通过,GaussianStretchRaster,高斯拉伸栅格,已接入,11.54,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=45 size=13191B"
+通过,GenerateContourLines,生成等高线,已接入,13.04,"GenerateContourLines 完成，生成 4 个文件 ['OUTPUT_VECTOR', 'features']"
+通过,GenerateFilename,生成文件名,已接入,17.63,['OUTPUT_FILENAME'] []
+通过,GenerateGCPsFromReferenceImage,从参考图像中生成 GCPs,已接入,13.54,GenerateGCPsFromReferenceImage 完成，生成 0 个文件 (GF1 1024x1024 RPC + GMTED2010 DEM)
+通过,GenerateGCPsFromTiePoints,从连接点中生成 GCPs,已接入,16.81,GenerateGCPsFromTiePoints 完成，生成 0 个文件 (GF1 1024x1024 RPC + GMTED2010 DEM)
+通过,GenerateIndexArray,生成索引数组,已接入,7.97,"输出字段=['OUTPUT_ARRAY'], 附件=1"
+通过,GenerateMaskFromVector,由矢量生成掩膜,已接入,9.22,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=535B"
+通过,GenerateTiePointsByCrossCorrelation,通过互相关生成连接点,已接入,0.01,"['MATCHING_SCORES', 'OUTPUT_TIEPOINTS'] [('.pts', 9260)]"
+通过,GenerateTiePointsByCrossCorrelationWithOrthorectification,通过互相关生成用于正射校正的连接点,已接入,10.6,GenerateTiePointsByCrossCorrelationWithOrthorectification 完成，生成 2 个文件 (GF1 1024x1024 RPC + GMTED2010 DEM)
+通过,GenerateTiePointsByMutualInformation,通过互信息生成连接点,已接入,17.38,"GenerateTiePointsByMutualInformation 完成，生成 1 个文件 ['MATCHING_SCORES', 'OUTPUT_TIEPOINTS']"
+通过,GenerateTiePointsByMutualInformationWithOrthorectification,通过互信息生成用于正射校正的连接点,已接入,29.12,GenerateTiePointsByMutualInformationWithOrthorectification 完成，生成 2 个文件 (GF1 1024x1024 RPC + GMTED2010 DEM)
+通过,GeoJSONToROI,GeoJSON 转为 ROIs,已接入,12.909,GeoJSONToROI 执行完成，输出 1 个文件
+通过,GeoPackageToShapefile,GeoPackage 转为矢量文件,已接入,10.721,GeoPackageToShapefile 执行完成，输出 12 个文件
+通过,GeographicSubsetRaster,栅格裁剪-基于地理坐标,已接入,9.22,ok 81x71x4 uint16 crs=EPSG:32650 size=37226B
+通过,GetColorSlices,从配置中获取密度分割范围,已接入,6.36,"输出字段=['COLORS', 'RANGES'], 附件=1"
+通过,GetColorTable,获取颜色表,已接入,6.79,"输出字段=['OUTPUT_COLOR_TABLE'], 附件=1"
+通过,GetSpectrumFromLibrary,从库中获取波谱,已接入,7.337,输出 1 个文件: getspectrumfromlibrary_report.json
+通过,GetVersion,获取版本,已接入,11.9,"输出字段=['CROP_SCIENCE_VERSION', 'DEEP_LEARNING_VERSION', 'ENVI_API_VERSION', 'ENVI_VERSION', 'IDL_VERSION', 'SARSCAPE_VERSION'], 附件=1"
+通过,GramSchmidtPanSharpening,Gram-Schmidt 图像融合,已接入,10.87,ok 256x256x4 uint16 crs=EPSG:32650 size=362945B
+通过,GrayscaleMorphologicalFilter,灰度形态学滤波,已接入,10.81,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=201 size=11302B"
+通过,HighClipRaster,取小运算,已接入,10.63,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=1 size=14024B"
+通过,HighPassFilter,高通滤波,已接入,10.57,"ok 128x128x1 int16 crs=EPSG:32650,uniq=1575 size=27542B"
+通过,HighPassKernel,高通滤波核,已接入,7.96,"输出字段=['OUTPUT_KERNEL'], 附件=1"
+通过,IARReflectanceCorrection,IAR 反射率校正,已接入,9.56,ok 128x128x4 float32 crs=EPSG:32650 size=131727B
+通过,ISODATAClassification,ISODATA 分类,已接入,9.52,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=2930B"
+通过,ImageBandDifference,图像波段差值,已接入,10.65,ok 128x128x4 float32 crs=EPSG:32650 size=87868B
+通过,ImageIntersection,图像相交处理,已接入,10.58,ok 128x128x4 uint16 crs=EPSG:32650 size=92643B
+通过,ImageRegistrationDuBatch,Image Registration Batch Task,已接入,12.83,ok 128x128x4 uint16 crs=EPSG:32650 size=92476B
+通过,ImageThresholdToROI,使用阈值生成 ROI,已接入,11.007,ImageThresholdToROI 执行完成，输出 1 个文件
+通过,ImageToImageRegistration,图像配准,已接入,16.28,"['OUTPUT_RASTER', 'shape'] [('.dat', 8388608), ('.hdr', 941)]"
+通过,KuanAdaptiveFilter,Kuan 自适应滤波,已接入,10.5,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=252 size=20649B"
+通过,LabelEntropyTexture,标签熵纹理栅格,已接入,8.96,ok 128x128x1 float64 crs=EPSG:32650 size=2679B
+通过,LabelRegions,区域标记,已接入,10.66,ok 128x128x1 uint32 crs=EPSG:32650 size=1406B
+通过,LaplacianFilter,拉普拉斯滤波,已接入,9.66,"ok 128x128x1 int16 crs=EPSG:32650,uniq=966 size=26384B"
+通过,LaplacianKernel,拉普拉斯滤波核,已接入,7.81,"输出字段=['OUTPUT_KERNEL'], 附件=1"
+通过,LinearPercentStretchRaster,基于百分比线性拉伸栅格,已接入,10.91,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=103 size=16168B"
+通过,LinearRangeStretchRaster,基于范围线性拉伸栅格,已接入,9.18,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=51 size=14138B"
+通过,LinearSpectralUnmixing,线性波谱分解,已接入,7.61,ok 128x128x3 float32 crs=EPSG:32650 size=184464B
+通过,LocalSigmaAdaptiveFilter,局部 Sigma 自适应滤波,已接入,12.92,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=311 size=23421B"
+通过,LogStretchRaster,对数拉伸栅格,已接入,11.91,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=15 size=12681B"
+通过,LowClipRaster,取大运算,已接入,8.07,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=15176B"
+通过,LowPassFilter,低通滤波,已接入,7.96,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=260 size=20177B"
+通过,LowPassKernel,低通滤波核,已接入,7.92,"输出字段=['OUTPUT_KERNEL'], 附件=1"
+通过,MahalanobisDistanceClassification,马氏距离分类,已接入,6.94,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=3480B"
+通过,MappingResampleRaster,栅格重采样-基于行列映射,已接入,7.66,ok 128x128x4 uint16 crs=EPSG:32650 size=92643B
+通过,MaskRaster,利用栅格掩膜栅格,已接入,7.86,ok 128x128x4 uint16 crs=EPSG:32650 size=32941B
+通过,MatchedFilter,匹配滤波,已接入,9.41,ok 128x128x2 float32 crs=EPSG:32650 size=123196B
+通过,MaximumLikelihoodClassification,最大似然分类,已接入,6.37,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=3480B"
+通过,MedianFilter,中值滤波,已接入,7.86,"ok 128x128x1 int16 crs=EPSG:32650,uniq=262 size=19559B"
+通过,MinimumDistanceClassification,最小距离分类,已接入,7.9,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=2120B"
+通过,MirrorRaster,镜像栅格,已接入,7.91,ok 128x128x4 uint16 crs=EPSG:32650 size=92643B
+通过,MixtureTunedMatchedFilter,混合调谐匹配滤波,已接入,8.82,ok 128x128x4 float32 crs=EPSG:32650 size=245118B
+通过,MultiplicativeLeeAdaptiveFilter,Lee 自适应滤波 (乘),已接入,7.92,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=274 size=23124B"
+通过,NNDiffusePanSharpening,NNDiffuse 图像融合,已接入,8.01,ok 256x256x4 uint16 crs=EPSG:32650 size=350775B
+通过,OpenChinaRaster,Open China Raster,已接入,24.27,2016 GF-1 主影像自动识别与 2024 GF-1 XML 均读取成功，均为四波段
+通过,OptimizedLinearStretchRaster,优化线性拉伸栅格,已接入,7.91,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=127 size=15274B"
+通过,PCPanSharpening,PC 图像融合,已接入,8.38,ok 256x256x4 uint16 crs=EPSG:32650 size=358145B
+通过,PanSharpeningAutoMatching4Server,Automatic Matching Low/High Resolution Rasters,已接入,7.12,原版自动匹配完成：识别 MSS 1 景、PAN 1 景，仅校验返回引用，不生成新栅格。 | matched=2
+通过,PanSharpeningDuBatch,Pan Sharpening Batch Task,已接入,7.41,ok 256x256x4 uint16 crs=EPSG:32650 size=351221B
+通过,PercentThresholdClassification,百分比阈值分类,已接入,8.9,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=2047B"
+通过,PixelPurityIndex,纯净像元指数,已接入,9.86,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=41 size=2022B"
+通过,PixelScaleResampleRaster,栅格重采样-基于像元缩放,已接入,8.44,ok 64x64x4 uint16 crs=EPSG:32650 size=26740B
+通过,PixelStatistics,像元统计,已接入,7.33,ok 128x128x10 float32 crs=EPSG:32650 size=490457B
+通过,PixelwiseBandMathRaster,波段运算,已接入,13.57,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=345 size=25254B"
+通过,PointCloudFeatureExtraction,点云数据特征提取,已接入,22.236,PointCloudFeatureExtraction 执行完成，输出 1 个文件
+通过,QUAC,QUAC 快速大气校正,已接入,9.87,ok 512x512x4 uint16 crs=EPSG:32650 size=1705428B
+通过,QUACDuBatch,QUAC Batch Task,已接入,10.64,ok 512x512x4 uint16 crs=EPSG:32650 size=1705428B
+通过,QueryAllTasks,查询所有任务,已接入,35.75,['TASK_DEFINITIONS'] []
+通过,QuerySpectralIndices,查询光谱指数,已接入,9.13,"输出字段=['AVAILABLE_INDICES'], 附件=1"
+通过,QuerySpectralLibrary,查询波谱库,已接入,7.149,输出 1 个文件: queryspectrallibrary_report.json
+通过,QueryTask,查询任务,已接入,11.52,['DEFINITION'] []
+通过,QueryTaskCatalog,查询任务目录,已接入,11.96,"['TASKS', 'UNIQUE_TAGS'] []"
+通过,RGBtoHSIRaster,RGB 转为 HSI 栅格,已接入,10.47,ok 128x128x3 float64 crs=EPSG:32650 size=228906B
+通过,ROIMaskRaster,利用 ROI 掩膜栅格,已接入,10.4,ok 128x128x4 uint16 crs=EPSG:32650 size=21476B
+通过,ROIStatistics,ROI 统计,已接入,7.825,ROIStatistics 执行完成，输出 1 个文件
+通过,ROIToClassification,ROIs 转为分类图像,已接入,10.26,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=2111B"
+通过,ROIToGeoJSON,ROI 转为 GeoJSON,已接入,7.899,ROIToGeoJSON 执行完成，输出 1 个文件
+通过,RPCOrthorectification,RPC 正射校正,已接入,6.51,ok 678x647x4 uint16 crs=EPSG:32650 size=1429615B
+通过,RPCOrthorectificationDuBatch,RPC Orthorectification Batch Task,已接入,8.94,ok 606x581x4 uint16 crs=EPSG:32650 size=1142194B
+通过,RPCOrthorectificationUsingReferenceImage,基于参考图像 RPC 正射校正,已接入,9.92,RPCOrthorectificationUsingReferenceImage 完成，生成 2 个文件 (GF1 1024x1024 RPC + GMTED2010 DEM)
+通过,RXAnomalyDetection,RX 异常检测,已接入,10.06,ok 128x128x1 float32 crs=EPSG:32650 size=59322B
+通过,RadiometricCalibration,辐射定标,已接入,8.9,ok 128x128x4 float32 crs=EPSG:32650 size=121191B
+通过,RadiometricCalibrationDuBatch,Radiometric Calibration Batch Task,已接入,8.86,ok 128x128x4 float32 crs=EPSG:32650 size=121191B
+通过,RadiometricNormalization,辐射归一化,已接入,9.09,ok 128x128x4 float32 crs=EPSG:32650 size=140996B
+通过,RandomForestClassifyRasterTask,RandomForestClassifyRasterTask,已接入,19.44,"扩展处理完成 [[64, 64, 1]]"
+通过,RankStrengthTexture,计算栅格标签等级和强度纹理,已接入,9.08,ok 128x128x2 float64 crs=EPSG:32650 size=58352B
+通过,RasterConvolution,栅格卷积,已接入,12.05,"ok 128x128x1 int16 crs=EPSG:32650,uniq=1130 size=26785B"
+通过,RasterHistogram,栅格直方图,已接入,7.9,"输出字段=['OUTPUT_BINSIZE', 'OUTPUT_COUNTS', 'OUTPUT_MAX', 'OUTPUT_MIN', 'OUTPUT_NBINS'], 附件=1"
+通过,RasterMetadataItem,栅格元数据信息,已接入,13.11,"输出字段=['VALUE'], 附件=1"
+通过,RasterProperties,栅格属性,已接入,7.91,"输出字段=['DATA_TYPE_CODE', 'DATA_TYPE_NAME', 'NBANDS', 'NCOLUMNS', 'NROWS', 'SPATIAL_REFERENCE'], 附件=1"
+通过,RasterSaveAsDuBatch,Raster Save As Batch Task,已接入,12.05,"ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=23773B"
+通过,RasterStatistics,栅格统计,已接入,8.01,"输出字段=['CORRELATION', 'COVARIANCE', 'EIGENVALUES', 'EIGENVECTORS', 'MAX', 'MEAN', 'MIN', 'NPIXELS', 'STDDEV'], 附件=2"
+通过,RasterViewshed,可视域分析,已接入,13.16,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=3 size=2545B"
+通过,RegridRaster,重建栅格网格,已接入,13.18,ok 128x128x4 uint16 crs=EPSG:32650 size=92643B
+通过,RegridRasterSeries,重建栅格序列,已接入,15.407,"输出 9 个文件: input_2scene.series, regridrasterseries_out.series, scene1_grid.dat, scene1_grid.hdr, scene2_grid.dat, scene2_grid.hdr"
+通过,RegridRasterSeriesByIndex,基于索引重建栅格序列,已接入,18.162,"输出 9 个文件: input_2scene.series, regridrasterseriesbyindex_out.series, scene1_grid.dat, scene1_grid.hdr, scene2_grid.dat, scene2_grid.hdr"
+通过,RegridRasterSeriesByIntersection,基于交集重建栅格序列,已接入,15.204,"输出 9 个文件: input_2scene.series, regridrasterseriesbyintersection_out.series, scene1_grid.dat, scene1_grid.hdr, scene2_grid.dat, scene2_grid.hdr"
+通过,RegridRasterSeriesByUnion,基于并集重建栅格序列,已接入,14.477,"输出 9 个文件: input_2scene.series, regridrasterseriesbyunion_out.series, scene1_grid.dat, scene1_grid.hdr, scene2_grid.dat, scene2_grid.hdr"
+通过,ReprojectGLT,GLT 几何校正,已接入,10.56,ReprojectGLT 完成，生成 2 个文件 (files=2)
+通过,ReprojectRaster,栅格重投影,已接入,11.04,ok 130x130x4 uint16 crs=EPSG:4326 size=91908B
+通过,ReprojectRasterDuBatch,Reproject Raster Batch Task,已接入,11.03,ok 130x130x4 uint16 crs=EPSG:4326 size=91908B
+通过,ReprojectVector,矢量重投影,已接入,7.875,ReprojectVector 执行完成，输出 8 个文件
+通过,ResampleSpectrum,波谱重采样,已接入,6.92,输出 1 个文件: resamplespectrum_report.json
+通过,RobertsFilter,罗伯特滤波,已接入,10.66,"ok 128x128x1 int16 crs=EPSG:32650,uniq=379 size=23341B"
+通过,RootStretchRaster,平方根拉伸栅格,已接入,10.66,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=36 size=13812B"
+通过,SAMImageDifference,SAM 图像差异,已接入,9.98,ok 128x128x1 float32 crs=EPSG:32650 size=59057B
+通过,SelectInputRastersDuBatch,Select Input Rasters Batch Task,已接入,5.98,"pass-through selection verified (no independent output generated): 2/2 URLRaster refs match staged inputs, readable [128x128x4 uint16 EPSG:32650; 128x128x4 uint16 EPSG:32650]"
+通过,SetRasterMetadata,编辑栅格元数据,已接入,11.21,ok 128x128x4 uint16 crs=EPSG:32650 size=89113B
+通过,ShuffleExamples,Shuffle Examples and Class Values,已接入,16.42,"['OUTPUT_EXAMPLES'] [('.epo', 78548)]"
+通过,SmoothVector,矢量平滑,已接入,7.964,SmoothVector 执行完成，输出 8 个文件
+通过,SobelFilter,Sobel 滤波器,已接入,8.64,"ok 128x128x1 int16 crs=EPSG:32650,uniq=473 size=23313B"
+通过,SpectralAdaptiveCoherenceEstimator,自适应相干估计,已接入,10.74,ok 128x128x1 float32 crs=EPSG:32650 size=61663B
+通过,SpectralAdaptiveCoherenceEstimatorUsingSubspaceBackgroundStatistics,基于子空间背景统计的自适应相干估计,已接入,11.67,ok 128x128x1 float32 crs=EPSG:32650 size=61674B
+通过,SpectralAngleMapperClassification,光谱角制图分类,已接入,8.69,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=4026B"
+通过,SpectralIndex,光谱指数,已接入,13.62,ok 128x128x1 float32 crs=EPSG:32650 size=53712B
+通过,SpectralIndices,光谱指数集,已接入,8.11,ok 128x128x2 float32 crs=EPSG:32650 size=101678B
+通过,SpectralIndicesDuBatch,Spectral Indices Batch Task,已接入,8.2,ok 128x128x2 float32 crs=EPSG:32650 size=101678B
+通过,SpectralSubspaceBackgroundStatistics,子空间背景统计信息,已接入,7.87,"输出字段=['COVARIANCE', 'EIGENVALUES', 'MEAN'], 附件=1"
+通过,SplitExamples,Split Examples and Class Values,已接入,19.69,"['OUTPUT_EXAMPLES'] [('.epo', 63880), ('.epo', 19200)]"
+通过,SubsetRaster,栅格裁剪,已接入,9.44,ok 64x64x2 uint16 crs=EPSG:32650 size=14298B
+通过,SubsetRasterByVectorDuBatch,Subset Rasters By Vector Batch Task,已接入,8.15,ok 71x71x4 uint16 crs=EPSG:32650 size=32242B
+通过,SubsetRasterByVectorsDuBatch,Subset Raster By Vectors Batch Task,已接入,9.87,ok 71x71x4 uint16 crs=EPSG:32650 size=32242B
+通过,ThematicChange,专题变化检测,已接入,7.3,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=4 size=2352B"
+通过,TopographicFeatures,地貌特征分析,已接入,8.38,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=2396B"
+通过,TopographicModeling,地形模型分析,已接入,11.33,ok 128x128x11 float32 crs=EPSG:32650 size=691995B
+通过,TopographicShadingUsingHLS,基于 HLS 进行地形晕渲,已接入,13.8,TopographicShadingUsingHLS 完成，生成 2 个文件
+通过,TopographicShadingUsingHSV,基于 HSV 进行地形晕渲,已接入,12.79,TopographicShadingUsingHSV 完成，生成 2 个文件
+通过,TopographicShadingUsingRGB,基于 RGB 进行地形晕渲,已接入,9.64,TopographicShadingUsingRGB 完成，生成 2 个文件
+通过,TrainClassifier,Train Classifier,已接入,0.01,"['TRAINED_CLASSIFIER', 'LOSS_PROFILE'] [('.epo', 58448)]"
+通过,TrainRandomForestModelTask,TrainRandomForestModelTask,已接入,8.78,"ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=2152B"
+通过,TrainingClassificationStatistics,训练样本统计,已接入,8.94,"输出字段=['CLASS_COLORS', 'CLASS_NAMES', 'CLASS_PIXEL_COUNT', 'COVARIANCE', 'MEAN', 'STDDEV'], 附件=2"
+通过,TransposeRaster,构建转置栅格,已接入,9.7,ok 128x128x4 uint16 crs=EPSG:32650 size=92717B
+通过,VectorAttributeToROIs,根据矢量属性转换为 ROIs,已接入,7.921,VectorAttributeToROIs 执行完成，输出 5 个文件
+通过,VectorMaskRaster,利用矢量掩膜栅格,已接入,8.13,ok 128x128x4 uint16 crs=EPSG:32650 size=32331B
+通过,VectorRecordsToBoundingBox,生成矢量外接矩形框,已接入,7.909,VectorRecordsToBoundingBox 执行完成，输出 8 个文件
+通过,VectorRecordsToCentroid,生成矢量质心,已接入,7.977,VectorRecordsToCentroid 执行完成，输出 8 个文件
+通过,VectorRecordsToROI,矢量记录转为 ROI,已接入,8.848,VectorRecordsToROI 执行完成，输出 5 个文件
+通过,VectorRecordsToSeparateROI,矢量记录转为单独的 ROIs,已接入,8.439,VectorRecordsToSeparateROI 执行完成，输出 5 个文件
+通过,VectorToFeatureCount,矢量转为特征计数,已接入,8.048,VectorToFeatureCount 执行完成，输出 5 个文件
+通过,VegetationSuppression,植被抑制,已接入,9.19,ok 128x128x4 uint16 crs=EPSG:32650 size=82987B
+通过,VideoToRasterSeries,转换视频为栅格序列,已接入,6.953,"输出 7 个文件: synthetic_test.avi_2026-12-26T131800.25Z.dat, synthetic_test.avi_2026-12-26T131800.25Z.hdr, synthetic_test.avi_2026-12-26T131800Z.dat, synthetic_test.avi_2026-12-26T131800Z.hdr, video_series_out.series, videotorasterseries_bundle.zip | ZIP=videotorasterseries_bundle.zip（5 个文件，解压验证相对引用完整）"

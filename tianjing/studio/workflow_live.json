@@ -1,0 +1,137 @@
+{
+  "ApplyGainOffsetToExamples": {
+    "status": "passed",
+    "detail": "['OUTPUT_GAIN', 'OUTPUT_OFFSET', 'OUTPUT_EXAMPLES'] [('.epo', 138364)]",
+    "seconds": 49.9
+  },
+  "CalculateConfusionMatrixFromRaster": {
+    "status": "failed",
+    "detail": "ValueError CalculateConfusionMatrixFromRaster 输入文件必须是一个分类图像",
+    "seconds": 17.11
+  },
+  "ClassifyRaster": {
+    "status": "failed",
+    "detail": "TimeoutExpired Command '['D:\\\\Harris\\\\ENVI56\\\\IDL88\\\\bin\\\\bin.x86_64\\\\taskengine.exe', 'ENVI']' timed out after 120 seconds",
+    "seconds": 202.74
+  },
+  "EvaluateClassifier": {
+    "status": "passed",
+    "detail": "['OUTPUT_CONFUSION_MATRIX'] [('.epo', 4180)]",
+    "seconds": 18.45
+  },
+  "ExtractExamplesFromRaster": {
+    "status": "passed",
+    "detail": "['OUTPUT_EXAMPLES'] [('.epo', 78780)]",
+    "seconds": 0.0
+  },
+  "ShuffleExamples": {
+    "status": "passed",
+    "detail": "['OUTPUT_EXAMPLES'] [('.epo', 78548)]",
+    "seconds": 16.42
+  },
+  "SplitExamples": {
+    "status": "passed",
+    "detail": "['OUTPUT_EXAMPLES'] [('.epo', 63880), ('.epo', 19200)]",
+    "seconds": 19.69
+  },
+  "TrainClassifier": {
+    "status": "passed",
+    "detail": "['TRAINED_CLASSIFIER', 'LOSS_PROFILE'] [('.epo', 58448)]",
+    "seconds": 0.01
+  },
+  "FilterTiePointsByFundamentalMatrix": {
+    "status": "passed",
+    "detail": "['OUTPUT_TIEPOINTS'] [('.pts', 9260)]",
+    "seconds": 31.98
+  },
+  "FilterTiePointsByGlobalTransform": {
+    "status": "passed",
+    "detail": "['OUTPUT_TIEPOINTS'] [('.pts', 9260)]",
+    "seconds": 18.16
+  },
+  "FilterTiePointsByPushbroomModel": {
+    "status": "failed",
+    "detail": "ValueError FilterTiePointsByPushbroomModel 这两个图像必须拥有有效的 RPCs。",
+    "seconds": 16.95
+  },
+  "GenerateTiePointsByCrossCorrelation": {
+    "status": "passed",
+    "detail": "['MATCHING_SCORES', 'OUTPUT_TIEPOINTS'] [('.pts', 9260)]",
+    "seconds": 0.01
+  },
+  "GenerateTiePointsByMutualInformation": {
+    "status": "failed",
+    "detail": "TimeoutExpired Command '['D:\\\\Harris\\\\ENVI56\\\\IDL88\\\\bin\\\\bin.x86_64\\\\taskengine.exe', 'ENVI']' timed out after 120 seconds",
+    "seconds": 120.07
+  },
+  "ImageToImageRegistration": {
+    "status": "passed",
+    "detail": "['OUTPUT_RASTER', 'shape'] [('.dat', 8388608), ('.hdr', 941)]",
+    "seconds": 16.28
+  },
+  "CreateGradientDescentTrainer": {
+    "status": "passed",
+    "detail": "['OUTPUT_TRAINER'] [('.epo', 3732)]",
+    "seconds": 17.48
+  },
+  "CreateIterativeTrainer": {
+    "status": "passed",
+    "detail": "['OUTPUT_TRAINER'] [('.epo', 3584)]",
+    "seconds": 15.88
+  },
+  "CreateSVMClassifier": {
+    "status": "passed",
+    "detail": "['OUTPUT_CLASSIFIER'] [('.epo', 4848)]",
+    "seconds": 14.75
+  },
+  "CreateSoftmaxRegressionClassifier": {
+    "status": "passed",
+    "detail": "['OUTPUT_CLASSIFIER'] [('.epo', 4464)]",
+    "seconds": 12.13
+  },
+  "ExportColorSlices": {
+    "status": "passed",
+    "detail": "['file'] [('.dsr', 232)]",
+    "seconds": 11.86
+  },
+  "ExportRasterToCADRG": {
+    "status": "failed",
+    "detail": "ValueError ExportRasterToCADRG ENVIEXPORTRASTERTOCADRG: INPUT_RASTER must be a 3 band, byte image.",
+    "seconds": 22.97
+  },
+  "ExtractRasterFromFile": {
+    "status": "passed",
+    "detail": "['OUTPUT_RASTER'] []",
+    "seconds": 17.07
+  },
+  "FileSearchDuBatch": {
+    "status": "passed",
+    "detail": "['output_files'] []",
+    "seconds": 17.89
+  },
+  "GenerateContourLines": {
+    "status": "failed",
+    "detail": "ValueError GenerateContourLines ENVICONTOURTOSHAPE: INPUT_RASTER must be a single band raster.",
+    "seconds": 15.4
+  },
+  "GenerateFilename": {
+    "status": "passed",
+    "detail": "['OUTPUT_FILENAME'] []",
+    "seconds": 17.63
+  },
+  "QueryAllTasks": {
+    "status": "passed",
+    "detail": "['TASK_DEFINITIONS'] []",
+    "seconds": 35.75
+  },
+  "QueryTask": {
+    "status": "passed",
+    "detail": "['DEFINITION'] []",
+    "seconds": 11.52
+  },
+  "QueryTaskCatalog": {
+    "status": "passed",
+    "detail": "['TASKS', 'UNIQUE_TAGS'] []",
+    "seconds": 11.96
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "RegisterRasterWithGeoServer": {
+    "status": "passed",
+    "detail": "田镜本地发布与重启回读通过 · GeoTIFF、瓦片与隐藏",
+    "seconds": 1.87
+  },
+  "RegisterVectorWithGeoServer": {
+    "status": "passed",
+    "detail": "田镜本地发布与重启回读通过 · GeoJSON、中文属性、撤下与恢复",
+    "seconds": 1.87
+  },
+  "UploadVectorToArcGISPortal": {
+    "status": "passed",
+    "detail": "田镜本地发布与重启回读通过 · 文件下载逐字节一致",
+    "seconds": 1.87
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "OpenChinaRaster_2016": {
+    "status": "passed",
+    "detail": "已改用 Auto Identify 读取原产品主影像 [[12000, 13400, 4]]",
+    "seconds": 15.62
+  },
+  "OpenChinaRaster_2024": {
+    "status": "passed",
+    "detail": "原版引擎已读取产品 [[12000, 13400, 4]]",
+    "seconds": 8.65
+  },
+  "RandomForestClassifyRasterBatch": {
+    "status": "blocked",
+    "detail": "原版批处理依赖桌面 widget 无法无头直接运行：WIDGET_INFO: Invalid widget identifier: 0.",
+    "seconds": 18.18
+  },
+  "RandomForestClassifyRasterBatch_substitute": {
+    "status": "passed",
+    "substituted_with": "RandomForestClassifyRasterTask",
+    "detail": "替代实现：原版批处理依赖桌面 widget，已改用原版 RandomForestClassifyRasterTask 逐景处理，输出维度=[[64, 64, 1], [64, 64, 1]]，文件数=4",
+    "seconds": 18.18
+  }
+}

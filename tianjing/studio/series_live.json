@@ -1,0 +1,62 @@
+{
+  "BuildRasterSeries": {
+    "status": "passed",
+    "detail": "输出 4 个文件: buildrasterseries_out.series, scene1.tif, scene2.tif, buildrasterseries_report.json",
+    "seconds": 8.511
+  },
+  "BuildTimeSeries": {
+    "status": "passed",
+    "detail": "输出 6 个文件: buildtimeseries_out.series, scene1.dat, scene1.hdr, scene2.dat, scene2.hdr, buildtimeseries_report.json",
+    "seconds": 6.256
+  },
+  "ExtractRastersFromRasterSeries": {
+    "status": "passed",
+    "detail": "输出 4 个文件: input_2scene.series, scene1.tif, scene2.tif, extractrastersfromrasterseries_report.json",
+    "seconds": 19.632
+  },
+  "RegridRasterSeries": {
+    "status": "passed",
+    "detail": "输出 9 个文件: input_2scene.series, regridrasterseries_out.series, scene1_grid.dat, scene1_grid.hdr, scene2_grid.dat, scene2_grid.hdr",
+    "seconds": 15.407
+  },
+  "RegridRasterSeriesByIndex": {
+    "status": "passed",
+    "detail": "输出 9 个文件: input_2scene.series, regridrasterseriesbyindex_out.series, scene1_grid.dat, scene1_grid.hdr, scene2_grid.dat, scene2_grid.hdr",
+    "seconds": 18.162
+  },
+  "RegridRasterSeriesByIntersection": {
+    "status": "passed",
+    "detail": "输出 9 个文件: input_2scene.series, regridrasterseriesbyintersection_out.series, scene1_grid.dat, scene1_grid.hdr, scene2_grid.dat, scene2_grid.hdr",
+    "seconds": 15.204
+  },
+  "RegridRasterSeriesByUnion": {
+    "status": "passed",
+    "detail": "输出 9 个文件: input_2scene.series, regridrasterseriesbyunion_out.series, scene1_grid.dat, scene1_grid.hdr, scene2_grid.dat, scene2_grid.hdr",
+    "seconds": 14.477
+  },
+  "QuerySpectralLibrary": {
+    "status": "passed",
+    "detail": "输出 1 个文件: queryspectrallibrary_report.json",
+    "seconds": 7.149
+  },
+  "GetSpectrumFromLibrary": {
+    "status": "passed",
+    "detail": "输出 1 个文件: getspectrumfromlibrary_report.json",
+    "seconds": 7.337
+  },
+  "ResampleSpectrum": {
+    "status": "passed",
+    "detail": "输出 1 个文件: resamplespectrum_report.json",
+    "seconds": 6.92
+  },
+  "DimensionalityExpansionSpectralLibrary": {
+    "status": "passed",
+    "detail": "输出 3 个文件: expanded_speclib.hdr, expanded_speclib.sli, dimensionalityexpansionspectrallibrary_report.json",
+    "seconds": 5.567
+  },
+  "VideoToRasterSeries": {
+    "status": "passed",
+    "detail": "输出 7 个文件: synthetic_test.avi_2026-12-26T131800.25Z.dat, synthetic_test.avi_2026-12-26T131800.25Z.hdr, synthetic_test.avi_2026-12-26T131800Z.dat, synthetic_test.avi_2026-12-26T131800Z.hdr, video_series_out.series, videotorasterseries_bundle.zip | ZIP=videotorasterseries_bundle.zip（5 个文件，解压验证相对引用完整）",
+    "seconds": 6.953
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "RegisterRasterWithGeoServer": {
+    "status": "blocked",
+    "detail": "需指定并授权外部 GeoServer，未发布数据",
+    "seconds": 0
+  },
+  "RegisterVectorWithGeoServer": {
+    "status": "blocked",
+    "detail": "需指定并授权外部 GeoServer，未发布数据",
+    "seconds": 0
+  },
+  "UploadVectorToArcGISPortal": {
+    "status": "blocked",
+    "detail": "需指定并授权 ArcGIS 账户，未上传数据",
+    "seconds": 0
+  },
+  "DownloadOSMVectors": {
+    "status": "blocked",
+    "detail": "使用外部服务，需在桌面端确认下载范围与服务条件",
+    "seconds": 0
+  },
+  "RunTask": {
+    "status": "blocked",
+    "detail": "仅由工作台调度具体白名单任务，不接收任意任务对象",
+    "seconds": 0
+  },
+  "ExportLayersToTIFFDuBatch": {
+    "status": "blocked",
+    "detail": "依赖 ENVI 桌面当前显示图层，需打开原版操作",
+    "seconds": 0
+  },
+  "ENVIChinaFY3MERSI": {
+    "status": "blocked",
+    "detail": "未找到匹配的风云或 Landsat 原始产品",
+    "seconds": 0
+  },
+  "ENVIChinaFY3VIRR": {
+    "status": "blocked",
+    "detail": "未找到匹配的风云或 Landsat 原始产品",
+    "seconds": 0
+  },
+  "ENVIChinaFY4AGRI": {
+    "status": "blocked",
+    "detail": "未找到匹配的风云或 Landsat 原始产品",
+    "seconds": 0
+  },
+  "NNDiffuseBatchforLandsatDuBatch": {
+    "status": "blocked",
+    "detail": "未找到匹配的风云或 Landsat 原始产品",
+    "seconds": 0
+  },
+  "OpenChinaRaster": {
+    "status": "failed",
+    "detail": "ValueError Variable is undefined: <UNDEFINED>.\r\n",
+    "seconds": 19.79
+  },
+  "RandomForestClassifyRasterBatch": {
+    "status": "failed",
+    "detail": "ValueError WIDGET_INFO: Invalid widget identifier: 0.\r\n",
+    "seconds": 14.73
+  },
+  "RandomForestClassifyRasterTask": {
+    "status": "passed",
+    "detail": "扩展处理完成 [[64, 64, 1]]",
+    "seconds": 19.44
+  },
+  "CalculateConfusionMatrixFromRaster": {
+    "status": "passed",
+    "detail": "CalculateConfusionMatrixFromRaster 完成，生成 1 个文件 ['OUTPUT_CONFUSION_MATRIX']",
+    "seconds": 44.76
+  },
+  "ClassifyRaster": {
+    "status": "passed",
+    "detail": "ClassifyRaster 完成，生成 2 个文件 ['OUTPUT_RASTER', 'shape']",
+    "seconds": 86.29
+  },
+  "GenerateTiePointsByMutualInformation": {
+    "status": "passed",
+    "detail": "GenerateTiePointsByMutualInformation 完成，生成 1 个文件 ['MATCHING_SCORES', 'OUTPUT_TIEPOINTS']",
+    "seconds": 17.38
+  },
+  "FilterTiePointsByPushbroomModel": {
+    "status": "failed",
+    "detail": "ValueError FilterTiePointsByPushbroomModel 无法生成足够的连接点  您需要更改几何模型或其他参数  或至少添加３个连接点以继续",
+    "seconds": 22.56
+  },
+  "ExportRasterToCADRG": {
+    "status": "passed",
+    "detail": "ExportRasterToCADRG 完成，生成 3 个文件 ['OUTPUT_RASTER']",
+    "seconds": 23.93
+  },
+  "GenerateContourLines": {
+    "status": "passed",
+    "detail": "GenerateContourLines 完成，生成 4 个文件 ['OUTPUT_VECTOR', 'features']",
+    "seconds": 13.04
+  }
+}

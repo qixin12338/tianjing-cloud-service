@@ -1,0 +1,142 @@
+{
+  "ClassificationToPolygonROI": {
+    "status": "passed",
+    "detail": "ClassificationToPolygonROI 执行完成，输出 2 个文件",
+    "seconds": 6.555
+  },
+  "VectorToFeatureCount": {
+    "status": "passed",
+    "detail": "VectorToFeatureCount 执行完成，输出 5 个文件",
+    "seconds": 8.048
+  },
+  "ASCIIToROI": {
+    "status": "passed",
+    "detail": "ASCIIToROI 执行完成，输出 1 个文件",
+    "seconds": 12.484
+  },
+  "ASCIIToVector": {
+    "status": "passed",
+    "detail": "ASCIIToVector 执行完成，输出 4 个文件",
+    "seconds": 7.455
+  },
+  "ClassificationToPixelROI": {
+    "status": "passed",
+    "detail": "ClassificationToPixelROI 执行完成，输出 2 个文件",
+    "seconds": 8.653
+  },
+  "ClassificationToShapefile": {
+    "status": "passed",
+    "detail": "ClassificationToShapefile 执行完成，输出 5 个文件",
+    "seconds": 10.877
+  },
+  "ColorPointCloud": {
+    "status": "passed",
+    "detail": "ColorPointCloud 执行完成，输出 1 个文件",
+    "seconds": 28.054
+  },
+  "CreatePointCloud": {
+    "status": "passed",
+    "detail": "CreatePointCloud 执行完成，输出 1 个文件（含 19 个工程/子目录文件）",
+    "seconds": 27.327
+  },
+  "CreatePointCloudSubProject": {
+    "status": "passed",
+    "detail": "CreatePointCloudSubProject 执行完成，输出 2 个文件（含 13 个工程/子目录文件）",
+    "seconds": 21.248
+  },
+  "CreateSubrectsFromROI": {
+    "status": "passed",
+    "detail": "CreateSubrectsFromROI 执行完成，输出 1 个文件",
+    "seconds": 7.378
+  },
+  "CreateSubrectsFromVector": {
+    "status": "passed",
+    "detail": "CreateSubrectsFromVector 执行完成，输出 4 个文件",
+    "seconds": 12.078
+  },
+  "ExtractGeoJSONFromFile": {
+    "status": "passed",
+    "detail": "ExtractGeoJSONFromFile 执行完成，输出 1 个文件",
+    "seconds": 8.636
+  },
+  "ExtractROIsFromFile": {
+    "status": "passed",
+    "detail": "ExtractROIsFromFile 执行完成，输出 1 个文件",
+    "seconds": 6.874
+  },
+  "FeatureCountToROI": {
+    "status": "passed",
+    "detail": "FeatureCountToROI 执行完成，输出 1 个文件",
+    "seconds": 7.367
+  },
+  "FilterVector": {
+    "status": "passed",
+    "detail": "FilterVector 执行完成，输出 8 个文件",
+    "seconds": 7.467
+  },
+  "GeoJSONToROI": {
+    "status": "passed",
+    "detail": "GeoJSONToROI 执行完成，输出 1 个文件",
+    "seconds": 12.909
+  },
+  "GeoPackageToShapefile": {
+    "status": "passed",
+    "detail": "GeoPackageToShapefile 执行完成，输出 12 个文件",
+    "seconds": 10.721
+  },
+  "ImageThresholdToROI": {
+    "status": "passed",
+    "detail": "ImageThresholdToROI 执行完成，输出 1 个文件",
+    "seconds": 11.007
+  },
+  "PointCloudFeatureExtraction": {
+    "status": "passed",
+    "detail": "PointCloudFeatureExtraction 执行完成，输出 1 个文件",
+    "seconds": 22.236
+  },
+  "ROIStatistics": {
+    "status": "passed",
+    "detail": "ROIStatistics 执行完成，输出 1 个文件",
+    "seconds": 7.825
+  },
+  "ROIToGeoJSON": {
+    "status": "passed",
+    "detail": "ROIToGeoJSON 执行完成，输出 1 个文件",
+    "seconds": 7.899
+  },
+  "ReprojectVector": {
+    "status": "passed",
+    "detail": "ReprojectVector 执行完成，输出 8 个文件",
+    "seconds": 7.875
+  },
+  "SmoothVector": {
+    "status": "passed",
+    "detail": "SmoothVector 执行完成，输出 8 个文件",
+    "seconds": 7.964
+  },
+  "VectorAttributeToROIs": {
+    "status": "passed",
+    "detail": "VectorAttributeToROIs 执行完成，输出 5 个文件",
+    "seconds": 7.921
+  },
+  "VectorRecordsToBoundingBox": {
+    "status": "passed",
+    "detail": "VectorRecordsToBoundingBox 执行完成，输出 8 个文件",
+    "seconds": 7.909
+  },
+  "VectorRecordsToCentroid": {
+    "status": "passed",
+    "detail": "VectorRecordsToCentroid 执行完成，输出 8 个文件",
+    "seconds": 7.977
+  },
+  "VectorRecordsToROI": {
+    "status": "passed",
+    "detail": "VectorRecordsToROI 执行完成，输出 5 个文件",
+    "seconds": 8.848
+  },
+  "VectorRecordsToSeparateROI": {
+    "status": "passed",
+    "detail": "VectorRecordsToSeparateROI 执行完成，输出 5 个文件",
+    "seconds": 8.439
+  }
+}

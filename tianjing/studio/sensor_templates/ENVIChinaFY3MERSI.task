@@ -1,0 +1,48 @@
+{
+  "name":"ENVIChinaFY3MERSI",
+  "base_class":"ENVITaskFromProcedure",
+  "routine":"ENVIChinaFY3MERSI",
+  "display_name":"Open FY3 MERSI",
+  "description":"ENVIChinaFY3MERSI.",
+  "schema":"envitask_3.0",
+  "parameters":[
+    {
+      "name":"input_file",
+      "display_name":"Input HDF File",
+      "type":"ENVIURI",
+      "direction":"input",
+      "required":true,
+      "description":"Specify an FY3 MERSI HDF file."
+    },
+    {
+      "name":"export_dataset_type",
+      "display_name":"Export Dataset Type",
+      "type":"StringArray",
+      "dimensions":"[*]",
+      "direction":"input",
+      "required":true,
+      "description":"Specify the Export Dataset Type.",
+      "choice_list": ["EV_RefSB","Reflectance","EV_Emissive","Brightness Temperature"], 
+      "default": ["EV_RefSB","EV_Emissive"]
+    },
+    {
+      "name":"output_rasters",
+      "display_name":"output rasters",
+      "type":"ENVIRasterArray",
+      "dimensions": "[*]",
+      "direction":"output"
+    },
+    {
+      "name":"output_dir",
+      "keyword":"output_dir",
+      "display_name":"Output Directory",
+      "type":"ENVIURI",
+      "direction":"INPUT",
+      "required":true,
+      "is_directory":true, 
+      "description":"Specify the output directory. If not set, then the same as input",
+      "fold_case":true,
+      "is_temporary":false
+    }
+  ]
+}

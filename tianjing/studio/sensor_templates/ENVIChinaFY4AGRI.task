@@ -1,0 +1,49 @@
+{
+  "name":"ENVIChinaFY4AGRI",
+  "base_class":"ENVITaskFromProcedure",
+  "routine":"ENVIChinaFY4AGRI",
+  "display_name":"Open FY-4 AGRI",
+  "description":"ENVIChinaFY4AGRI.",
+  "schema":"envitask_3.3",
+  "parameters":[
+    {
+      "name":"input_file",
+      "display_name":"Input HDF File",
+      "type":"ENVIURI",
+      "direction":"INPUT",
+      "required":true,
+      "description":"Specify an FY4 AGRI DISK HDF file."
+    },
+    {
+      "name":"calibrate",
+      "display_name":"Calibrate To REF/BT",
+      "type":"Boolean",
+      "direction":"INPUT",
+      "required":true,
+      "default":false,
+      "description":"If set to true, band 1~6 will be calibrated to Reflectance, and band 7~15 will be calibrated to Brightness Temperature."
+    },
+    {
+      "name":"OUTPUT_RASTER_URI",
+      "keyword":"output_uri",
+      "display_name":"Output Raster URI",
+      "type":"ENVIURI",
+      "direction":"INPUT",
+      "required":false,
+      "description":"Specify a string with the fully qualified filename and path to export the associated OUTPUT_RASTER. If you set this property to an asterisk symbol (*), the output raster will be virtual and not written to disk. If you do not specify this property, or set it to an exclamation symbol (!), a temporary file will be created.",
+      "auto_extension":".dat",
+      "fold_case":true,
+      "is_temporary":true
+    },
+    {
+      "name":"OUTPUT_RASTER",
+      "keyword":"output_uri",
+      "display_name":"Output Raster",
+      "type":"ENVIRaster",
+      "direction":"OUTPUT",
+      "required":true,
+      "description":"This is a reference to the output raster of filetype ENVI.",
+      "uri_param":"OUTPUT_RASTER_URI"
+    }
+  ]
+}

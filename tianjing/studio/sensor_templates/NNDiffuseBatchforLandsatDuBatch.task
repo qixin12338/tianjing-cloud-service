@@ -1,0 +1,57 @@
+{
+  "name": "NNDiffuseBatchforLandsatDuBatch",
+  "display_name": "NNDiffuse for Landsat Batch Task",
+  "base_class": "ENVITaskFromProcedure",
+  "routine": "NNDiffuseBatchforLandsatDuBatch",
+  "description": "This task performs NNDiffuse for Landsat batch.",
+  "schema": "envitask_3.2",
+  "parameters": [
+    {
+      "name": "input_files",
+      "display_name": "Input MTL Files",
+      "type": "ENVIURIArray",
+      "dimensions": "[*]",
+      "direction": "INPUT",
+      "required": true,
+      "description": "Specify the rasters to reproject."
+    },
+    {
+      "name": "output_postfix",
+      "direction": "input",
+      "description": "Specify the postfix of output file.",
+      "type": "string",
+      "display_name": "Output Postfix",
+      "default": "_nndiffuse.dat",
+      "required": true
+    },
+    {
+      "name":"display_result",
+      "direction":"input",
+      "type":"bool",
+      "display_name":"Display Results",
+      "required":true,
+      "default":true,
+      "description":"Auto display results or not."
+    },
+    {
+      "name": "output_dir",
+      "keyword": "output_dir",
+      "display_name": "Output Directory",
+      "type": "ENVIURI",
+      "direction": "INPUT",
+      "required": true,
+      "is_directory": true,
+      "description": "Specify the output directory.",
+      "fold_case": true,
+      "is_temporary": false
+    },
+    {
+      "name": "output_rasters",
+      "direction": "output",
+      "type": "ENVIRasterArray",
+      "dimensions": "[*]",
+      "display_name": "Output Rasters",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "NNDiffuseBatchforLandsatDuBatch": {
+    "status": "alternative",
+    "detail": "替代实现：未提供 Landsat *_MTL.txt 产品包，已使用用户直接提供的多光谱+全色影像调用原版 NNDiffusePanSharpening 完成融合（256×256×4）。 | original: NNDiffuseBatchforLandsatDuBatch 需要完整 Landsat *_MTL.txt 产品包；已提供多光谱+全色直连替代。 | files=['landsat_nn_alt.dat', 'landsat_nn_alt.hdr'] dims=[[256, 256, 4]]",
+    "seconds": 5.35
+  },
+  "PanSharpening4ServerDuBatch": {
+    "status": "alternative",
+    "detail": "替代实现：原版批处理不可用，已改用原版 NNDiffusePanSharpening 完成单景融合（256×256×4）。 | original: Keyword DISPLAY_RESULT not allowed in call to: PANSHARPENING4SERVERDUBATCH | files=['fused.dat', 'fused.hdr'] dims=[[256, 256, 4]]",
+    "seconds": 12.59
+  },
+  "PanSharpeningAutoMatching4Server": {
+    "status": "passed",
+    "detail": "原版自动匹配完成：识别 MSS 1 景、PAN 1 景，仅校验返回引用，不生成新栅格。 | matched=2",
+    "seconds": 7.12
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "TopographicShadingUsingHLS": {
+    "status": "passed",
+    "detail": "TopographicShadingUsingHLS 完成，生成 2 个文件",
+    "seconds": 13.8
+  },
+  "TopographicShadingUsingHSV": {
+    "status": "passed",
+    "detail": "TopographicShadingUsingHSV 完成，生成 2 个文件",
+    "seconds": 12.79
+  },
+  "TopographicShadingUsingRGB": {
+    "status": "passed",
+    "detail": "TopographicShadingUsingRGB 完成，生成 2 个文件",
+    "seconds": 9.64
+  },
+  "ReprojectGLT": {
+    "status": "passed",
+    "detail": "ReprojectGLT 完成，生成 2 个文件 (files=2)",
+    "seconds": 10.56
+  },
+  "GenerateTiePointsByCrossCorrelationWithOrthorectification": {
+    "status": "passed",
+    "detail": "GenerateTiePointsByCrossCorrelationWithOrthorectification 完成，生成 2 个文件 (GF1 1024x1024 RPC + GMTED2010 DEM)",
+    "seconds": 10.6
+  },
+  "GenerateTiePointsByMutualInformationWithOrthorectification": {
+    "status": "passed",
+    "detail": "GenerateTiePointsByMutualInformationWithOrthorectification 完成，生成 2 个文件 (GF1 1024x1024 RPC + GMTED2010 DEM)",
+    "seconds": 29.12
+  },
+  "FilterTiePointsByGlobalTransformWithOrthorectification": {
+    "status": "passed",
+    "detail": "FilterTiePointsByGlobalTransformWithOrthorectification 完成，生成 1 个文件 (GF1 1024x1024 RPC + GMTED2010 DEM)",
+    "seconds": 13.77
+  },
+  "GenerateGCPsFromReferenceImage": {
+    "status": "passed",
+    "detail": "GenerateGCPsFromReferenceImage 完成，生成 0 个文件 (GF1 1024x1024 RPC + GMTED2010 DEM)",
+    "seconds": 13.54
+  },
+  "GenerateGCPsFromTiePoints": {
+    "status": "passed",
+    "detail": "GenerateGCPsFromTiePoints 完成，生成 0 个文件 (GF1 1024x1024 RPC + GMTED2010 DEM)",
+    "seconds": 16.81
+  },
+  "RPCOrthorectificationUsingReferenceImage": {
+    "status": "passed",
+    "detail": "RPCOrthorectificationUsingReferenceImage 完成，生成 2 个文件 (GF1 1024x1024 RPC + GMTED2010 DEM)",
+    "seconds": 9.92
+  }
+}

@@ -1,0 +1,727 @@
+{
+  "AdditiveLeeAdaptiveFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=23921B",
+    "seconds": 8.07
+  },
+  "AdditiveMultiplicativeLeeAdaptiveFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=274 size=23124B",
+    "seconds": 8.09
+  },
+  "ApplyGainOffset": {
+    "status": "passed",
+    "detail": "ok 128x128x4 float64 crs=EPSG:32650 size=120954B",
+    "seconds": 7.67
+  },
+  "AutoChangeThresholdClassification": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=2798B",
+    "seconds": 7.69
+  },
+  "BandMathDuBatch": {
+    "status": "passed",
+    "detail": "ok 128x128x1 int32 crs=EPSG:32650,uniq=180 size=28587B",
+    "seconds": 15.15
+  },
+  "BinaryAutomaticThresholdRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=1098B",
+    "seconds": 8.99
+  },
+  "BinaryGTThresholdRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=3261B",
+    "seconds": 9.1
+  },
+  "BinaryLTThresholdRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=3103B",
+    "seconds": 6.84
+  },
+  "BinaryMorphologicalFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=568B",
+    "seconds": 7.2
+  },
+  "BitErrorAdaptiveFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=290 size=18776B",
+    "seconds": 7.01
+  },
+  "BufferZone": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=84 size=3532B",
+    "seconds": 7.17
+  },
+  "BuildBandStack": {
+    "status": "passed",
+    "detail": "ok 128x128x8 uint16 crs=EPSG:32650 size=189152B",
+    "seconds": 7.33
+  },
+  "BuildIrregularGridMetaspatialRaster": {
+    "status": "passed",
+    "detail": "ok 256x128x4 uint16 crs=EPSG:32650 size=180719B",
+    "seconds": 7.57
+  },
+  "BuildLayerStack": {
+    "status": "passed",
+    "detail": "ok 128x128x8 uint16 crs=EPSG:32650 size=188960B",
+    "seconds": 7.17
+  },
+  "BuildMetaspatialRaster": {
+    "status": "passed",
+    "detail": "ok 256x128x4 uint16 crs=EPSG:32650 size=180719B",
+    "seconds": 7.16
+  },
+  "BuildMosaicRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=92589B",
+    "seconds": 6.96
+  },
+  "CalculateCloudMaskForProduct": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=2203B",
+    "seconds": 10.1
+  },
+  "CalculateCloudMaskUsingFmask": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=2203B",
+    "seconds": 9.35
+  },
+  "CastRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 float32 crs=EPSG:32650 size=28235B",
+    "seconds": 7.37
+  },
+  "ChangeThresholdClassification": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=3262B",
+    "seconds": 8.27
+  },
+  "ClassificationAggregation": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=3 size=2150B",
+    "seconds": 7.02
+  },
+  "ClassificationClumping": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=4 size=2158B",
+    "seconds": 7.1
+  },
+  "ClassificationSieving": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=4 size=2158B",
+    "seconds": 6.86
+  },
+  "ClassificationSmoothing": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=3 size=2173B",
+    "seconds": 6.95
+  },
+  "ColorSliceClassification": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=8 size=8553B",
+    "seconds": 7.01
+  },
+  "ConvertInterleave": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=92643B",
+    "seconds": 6.93
+  },
+  "ConvertInterleaveDuBatch": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=23733B",
+    "seconds": 7.04
+  },
+  "DarkSubtractionCorrection": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=92535B",
+    "seconds": 7.27
+  },
+  "DataValuesMaskRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=23177B",
+    "seconds": 8.04
+  },
+  "DiceRasterByDistance": {
+    "status": "passed",
+    "detail": "ok 64x64x4 uint16 crs=EPSG:32650 size=27731B",
+    "seconds": 7.16
+  },
+  "DiceRasterByPixel": {
+    "status": "passed",
+    "detail": "ok 64x64x4 uint16 crs=EPSG:32650 size=27731B",
+    "seconds": 7.73
+  },
+  "DiceRasterBySubrects": {
+    "status": "passed",
+    "detail": "ok 64x64x4 uint16 crs=EPSG:32650 size=25857B",
+    "seconds": 14.79
+  },
+  "DiceRasterByTileCount": {
+    "status": "passed",
+    "detail": "ok 64x64x4 uint16 crs=EPSG:32650 size=27731B",
+    "seconds": 7.03
+  },
+  "DiceRasterByVector": {
+    "status": "passed",
+    "detail": "ok 71x71x4 uint16 crs=EPSG:32650 size=32997B",
+    "seconds": 6.94
+  },
+  "DimensionalityExpansionRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x4 float32 crs=EPSG:32650 size=49465B",
+    "seconds": 6.76
+  },
+  "DimensionsResampleRaster": {
+    "status": "passed",
+    "detail": "ok 64x64x4 uint16 crs=EPSG:32650 size=26740B",
+    "seconds": 7.22
+  },
+  "DirectionalFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 int16 crs=EPSG:32650,uniq=710 size=25570B",
+    "seconds": 8.42
+  },
+  "ENVI_Gram_Schmidt_Pan_Sharpening_Classic_Task": {
+    "status": "passed",
+    "detail": "ok 256x256x4 uint16 crs=EPSG:32650 size=362850B",
+    "seconds": 8.7
+  },
+  "EditRasterMetadata": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=92643B",
+    "seconds": 7.84
+  },
+  "EnhancedFrostAdaptiveFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=261 size=19811B",
+    "seconds": 7.68
+  },
+  "EnhancedLeeAdaptiveFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=260 size=20352B",
+    "seconds": 7.86
+  },
+  "EqualizationStretchRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=14 size=11155B",
+    "seconds": 7.81
+  },
+  "ExportRasterToENVI": {
+    "status": "passed",
+    "detail": "ok 128x128x3 uint8 crs=EPSG:32650 size=43029B",
+    "seconds": 7.85
+  },
+  "ExportRasterToNITF20": {
+    "status": "passed",
+    "detail": "ok 128x128x3 uint8 crs=PROJCS[\"unnamed\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",117],PARAMETER[\"scale_factor\",0.996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]] size=44681B",
+    "seconds": 8.13
+  },
+  "ExportRasterToNITF21": {
+    "status": "passed",
+    "detail": "ok 128x128x3 uint8 crs=PROJCS[\"unnamed\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",117],PARAMETER[\"scale_factor\",0.996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]] size=45355B",
+    "seconds": 7.48
+  },
+  "ExportRasterToNSIF10": {
+    "status": "passed",
+    "detail": "ok 128x128x3 uint8 crs=PROJCS[\"unnamed\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",117],PARAMETER[\"scale_factor\",0.996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]] size=45355B",
+    "seconds": 6.82
+  },
+  "ExportRasterToPNG": {
+    "status": "passed",
+    "detail": "ok 128x128x3 uint8 crs=EPSG:32650 size=41823B",
+    "seconds": 7.11
+  },
+  "ExportRasterToTIFF": {
+    "status": "passed",
+    "detail": "ok 128x128x3 uint8 crs=EPSG:32650 size=42803B",
+    "seconds": 6.96
+  },
+  "ExportRastersToDirectory": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=23733B",
+    "seconds": 7.18
+  },
+  "ExtractBandsFromRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=23773B",
+    "seconds": 14.79
+  },
+  "FXSegmentation": {
+    "status": "passed",
+    "detail": "ok 128x128x1 int32 crs=EPSG:32650,uniq=280 size=8130B",
+    "seconds": 7.26
+  },
+  "FirstOrderEntropyTexture": {
+    "status": "passed",
+    "detail": "ok 128x128x1 float64 crs=EPSG:32650 size=16208B",
+    "seconds": 9.09
+  },
+  "FlatFieldCorrection": {
+    "status": "passed",
+    "detail": "ok 128x128x4 float32 crs=EPSG:32650 size=118603B",
+    "seconds": 7.41
+  },
+  "ForwardICATransform": {
+    "status": "passed",
+    "detail": "ok 128x128x4 float32 crs=EPSG:32650 size=242494B",
+    "seconds": 9.4
+  },
+  "ForwardMNFTransform": {
+    "status": "passed",
+    "detail": "ok 128x128x4 float32 crs=EPSG:32650 size=246854B",
+    "seconds": 9.38
+  },
+  "ForwardPCATransform": {
+    "status": "passed",
+    "detail": "ok 128x128x4 float32 crs=EPSG:32650 size=246415B",
+    "seconds": 8.88
+  },
+  "FrostAdaptiveFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=256 size=19807B",
+    "seconds": 8.85
+  },
+  "GammaAdaptiveFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=260 size=20337B",
+    "seconds": 10.4
+  },
+  "GaussianHighPassFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 int16 crs=EPSG:32650,uniq=37 size=14927B",
+    "seconds": 10.37
+  },
+  "GaussianLowPassFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 int16 crs=EPSG:32650,uniq=310 size=23435B",
+    "seconds": 11.54
+  },
+  "GaussianStretchRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=45 size=13191B",
+    "seconds": 11.54
+  },
+  "GenerateMaskFromVector": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=535B",
+    "seconds": 9.22
+  },
+  "GeographicSubsetRaster": {
+    "status": "passed",
+    "detail": "ok 81x71x4 uint16 crs=EPSG:32650 size=37226B",
+    "seconds": 9.22
+  },
+  "GramSchmidtPanSharpening": {
+    "status": "passed",
+    "detail": "ok 256x256x4 uint16 crs=EPSG:32650 size=362945B",
+    "seconds": 10.87
+  },
+  "GrayscaleMorphologicalFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=201 size=11302B",
+    "seconds": 10.81
+  },
+  "HighClipRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=1 size=14024B",
+    "seconds": 10.63
+  },
+  "HighPassFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 int16 crs=EPSG:32650,uniq=1575 size=27542B",
+    "seconds": 10.57
+  },
+  "IARReflectanceCorrection": {
+    "status": "passed",
+    "detail": "ok 128x128x4 float32 crs=EPSG:32650 size=131727B",
+    "seconds": 9.56
+  },
+  "ISODATAClassification": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=2930B",
+    "seconds": 9.52
+  },
+  "ImageBandDifference": {
+    "status": "passed",
+    "detail": "ok 128x128x4 float32 crs=EPSG:32650 size=87868B",
+    "seconds": 10.65
+  },
+  "ImageIntersection": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=92643B",
+    "seconds": 10.58
+  },
+  "ImageRegistrationDuBatch": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=92476B",
+    "seconds": 12.83
+  },
+  "KuanAdaptiveFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=252 size=20649B",
+    "seconds": 10.5
+  },
+  "LabelEntropyTexture": {
+    "status": "passed",
+    "detail": "ok 128x128x1 float64 crs=EPSG:32650 size=2679B",
+    "seconds": 8.96
+  },
+  "LabelRegions": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint32 crs=EPSG:32650 size=1406B",
+    "seconds": 10.66
+  },
+  "LaplacianFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 int16 crs=EPSG:32650,uniq=966 size=26384B",
+    "seconds": 9.66
+  },
+  "LinearPercentStretchRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=103 size=16168B",
+    "seconds": 10.91
+  },
+  "LinearRangeStretchRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=51 size=14138B",
+    "seconds": 9.18
+  },
+  "LinearSpectralUnmixing": {
+    "status": "passed",
+    "detail": "ok 128x128x3 float32 crs=EPSG:32650 size=184464B",
+    "seconds": 7.61
+  },
+  "LocalSigmaAdaptiveFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=311 size=23421B",
+    "seconds": 12.92
+  },
+  "LogStretchRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=15 size=12681B",
+    "seconds": 11.91
+  },
+  "LowClipRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=15176B",
+    "seconds": 8.07
+  },
+  "LowPassFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=260 size=20177B",
+    "seconds": 7.96
+  },
+  "MahalanobisDistanceClassification": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=3480B",
+    "seconds": 6.94
+  },
+  "MappingResampleRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=92643B",
+    "seconds": 7.66
+  },
+  "MaskRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=32941B",
+    "seconds": 7.86
+  },
+  "MatchedFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x2 float32 crs=EPSG:32650 size=123196B",
+    "seconds": 9.41
+  },
+  "MaximumLikelihoodClassification": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=3480B",
+    "seconds": 6.37
+  },
+  "MedianFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 int16 crs=EPSG:32650,uniq=262 size=19559B",
+    "seconds": 7.86
+  },
+  "MinimumDistanceClassification": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=2120B",
+    "seconds": 7.9
+  },
+  "MirrorRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=92643B",
+    "seconds": 7.91
+  },
+  "MixtureTunedMatchedFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x4 float32 crs=EPSG:32650 size=245118B",
+    "seconds": 8.82
+  },
+  "MultiplicativeLeeAdaptiveFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=274 size=23124B",
+    "seconds": 7.92
+  },
+  "NNDiffusePanSharpening": {
+    "status": "passed",
+    "detail": "ok 256x256x4 uint16 crs=EPSG:32650 size=350775B",
+    "seconds": 8.01
+  },
+  "OptimizedLinearStretchRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=127 size=15274B",
+    "seconds": 7.91
+  },
+  "PCPanSharpening": {
+    "status": "passed",
+    "detail": "ok 256x256x4 uint16 crs=EPSG:32650 size=358145B",
+    "seconds": 8.38
+  },
+  "PanSharpening4ServerDuBatch": {
+    "status": "failed",
+    "detail": "ValueError: ENVI 未生成 PanSharpening4ServerDuBatch 成果。Keyword DISPLAY_RESULT not allowed in call to: PANSHARPENING4SERVERDUBATCH",
+    "seconds": 7.5
+  },
+  "PanSharpeningAutoMatching4Server": {
+    "status": "failed",
+    "detail": "ValueError: 任务没有生成独立的输出栅格。",
+    "seconds": 7.34
+  },
+  "PanSharpeningDuBatch": {
+    "status": "passed",
+    "detail": "ok 256x256x4 uint16 crs=EPSG:32650 size=351221B",
+    "seconds": 7.41
+  },
+  "PercentThresholdClassification": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=2047B",
+    "seconds": 8.9
+  },
+  "PixelPurityIndex": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=41 size=2022B",
+    "seconds": 9.86
+  },
+  "PixelScaleResampleRaster": {
+    "status": "passed",
+    "detail": "ok 64x64x4 uint16 crs=EPSG:32650 size=26740B",
+    "seconds": 8.44
+  },
+  "PixelStatistics": {
+    "status": "passed",
+    "detail": "ok 128x128x10 float32 crs=EPSG:32650 size=490457B",
+    "seconds": 7.33
+  },
+  "PixelwiseBandMathRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=345 size=25254B",
+    "seconds": 13.57
+  },
+  "QUAC": {
+    "status": "passed",
+    "detail": "ok 512x512x4 uint16 crs=EPSG:32650 size=1705428B",
+    "seconds": 9.87
+  },
+  "QUACDuBatch": {
+    "status": "passed",
+    "detail": "ok 512x512x4 uint16 crs=EPSG:32650 size=1705428B",
+    "seconds": 10.64
+  },
+  "RGBtoHSIRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x3 float64 crs=EPSG:32650 size=228906B",
+    "seconds": 10.47
+  },
+  "ROIMaskRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=21476B",
+    "seconds": 10.4
+  },
+  "ROIToClassification": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=2111B",
+    "seconds": 10.26
+  },
+  "RPCOrthorectification": {
+    "status": "passed",
+    "detail": "ok 678x647x4 uint16 crs=EPSG:32650 size=1429615B",
+    "seconds": 6.51
+  },
+  "RPCOrthorectificationDuBatch": {
+    "status": "passed",
+    "detail": "ok 606x581x4 uint16 crs=EPSG:32650 size=1142194B",
+    "seconds": 8.94
+  },
+  "RXAnomalyDetection": {
+    "status": "passed",
+    "detail": "ok 128x128x1 float32 crs=EPSG:32650 size=59322B",
+    "seconds": 10.06
+  },
+  "RadarBackscatter": {
+    "status": "failed",
+    "detail": "ValueError: ENVI 未生成 RadarBackscatter 成果。所选文件不是有效的传感器类型。",
+    "seconds": 7.61
+  },
+  "RadiometricCalibration": {
+    "status": "passed",
+    "detail": "ok 128x128x4 float32 crs=EPSG:32650 size=121191B",
+    "seconds": 8.9
+  },
+  "RadiometricCalibrationDuBatch": {
+    "status": "passed",
+    "detail": "ok 128x128x4 float32 crs=EPSG:32650 size=121191B",
+    "seconds": 8.86
+  },
+  "RadiometricNormalization": {
+    "status": "passed",
+    "detail": "ok 128x128x4 float32 crs=EPSG:32650 size=140996B",
+    "seconds": 9.09
+  },
+  "RankStrengthTexture": {
+    "status": "passed",
+    "detail": "ok 128x128x2 float64 crs=EPSG:32650 size=58352B",
+    "seconds": 9.08
+  },
+  "RasterConvolution": {
+    "status": "passed",
+    "detail": "ok 128x128x1 int16 crs=EPSG:32650,uniq=1130 size=26785B",
+    "seconds": 12.05
+  },
+  "RasterSaveAsDuBatch": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint16 crs=EPSG:32650,uniq=320 size=23773B",
+    "seconds": 12.05
+  },
+  "RasterViewshed": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=3 size=2545B",
+    "seconds": 13.16
+  },
+  "RegridRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=92643B",
+    "seconds": 13.18
+  },
+  "ReprojectRaster": {
+    "status": "passed",
+    "detail": "ok 130x130x4 uint16 crs=EPSG:4326 size=91908B",
+    "seconds": 11.04
+  },
+  "ReprojectRasterDuBatch": {
+    "status": "passed",
+    "detail": "ok 130x130x4 uint16 crs=EPSG:4326 size=91908B",
+    "seconds": 11.03
+  },
+  "RobertsFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 int16 crs=EPSG:32650,uniq=379 size=23341B",
+    "seconds": 10.66
+  },
+  "RootStretchRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=36 size=13812B",
+    "seconds": 10.66
+  },
+  "SAMImageDifference": {
+    "status": "passed",
+    "detail": "ok 128x128x1 float32 crs=EPSG:32650 size=59057B",
+    "seconds": 9.98
+  },
+  "SelectInputRastersDuBatch": {
+    "status": "passed",
+    "detail": "pass-through selection verified (no independent output generated): 2/2 URLRaster refs match staged inputs, readable [128x128x4 uint16 EPSG:32650; 128x128x4 uint16 EPSG:32650]",
+    "seconds": 5.98
+  },
+  "SetRasterMetadata": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=89113B",
+    "seconds": 11.21
+  },
+  "SobelFilter": {
+    "status": "passed",
+    "detail": "ok 128x128x1 int16 crs=EPSG:32650,uniq=473 size=23313B",
+    "seconds": 8.64
+  },
+  "SpectralAdaptiveCoherenceEstimator": {
+    "status": "passed",
+    "detail": "ok 128x128x1 float32 crs=EPSG:32650 size=61663B",
+    "seconds": 10.74
+  },
+  "SpectralAdaptiveCoherenceEstimatorUsingSubspaceBackgroundStatistics": {
+    "status": "passed",
+    "detail": "ok 128x128x1 float32 crs=EPSG:32650 size=61674B",
+    "seconds": 11.67
+  },
+  "SpectralAngleMapperClassification": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=4026B",
+    "seconds": 8.69
+  },
+  "SpectralIndex": {
+    "status": "passed",
+    "detail": "ok 128x128x1 float32 crs=EPSG:32650 size=53712B",
+    "seconds": 13.62
+  },
+  "SpectralIndices": {
+    "status": "passed",
+    "detail": "ok 128x128x2 float32 crs=EPSG:32650 size=101678B",
+    "seconds": 8.11
+  },
+  "SpectralIndicesDuBatch": {
+    "status": "passed",
+    "detail": "ok 128x128x2 float32 crs=EPSG:32650 size=101678B",
+    "seconds": 8.2
+  },
+  "SubsetRaster": {
+    "status": "passed",
+    "detail": "ok 64x64x2 uint16 crs=EPSG:32650 size=14298B",
+    "seconds": 9.44
+  },
+  "SubsetRasterByVectorDuBatch": {
+    "status": "passed",
+    "detail": "ok 71x71x4 uint16 crs=EPSG:32650 size=32242B",
+    "seconds": 8.15
+  },
+  "SubsetRasterByVectorsDuBatch": {
+    "status": "passed",
+    "detail": "ok 71x71x4 uint16 crs=EPSG:32650 size=32242B",
+    "seconds": 9.87
+  },
+  "ThematicChange": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=4 size=2352B",
+    "seconds": 7.3
+  },
+  "TopographicFeatures": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=2 size=2396B",
+    "seconds": 8.38
+  },
+  "TopographicModeling": {
+    "status": "passed",
+    "detail": "ok 128x128x11 float32 crs=EPSG:32650 size=691995B",
+    "seconds": 11.33
+  },
+  "TrainRandomForestModelTask": {
+    "status": "passed",
+    "detail": "ok 128x128x1 uint8 crs=EPSG:32650,uniq=1 size=2152B",
+    "seconds": 8.78
+  },
+  "TransposeRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=92717B",
+    "seconds": 9.7
+  },
+  "VectorMaskRaster": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=32331B",
+    "seconds": 8.13
+  },
+  "VegetationSuppression": {
+    "status": "passed",
+    "detail": "ok 128x128x4 uint16 crs=EPSG:32650 size=82987B",
+    "seconds": 9.19
+  }
+}
