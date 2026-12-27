@@ -190,6 +190,13 @@ def change_user(key:str,body:dict,u=Depends(admin)):
             check(type(body['active'])==bool and key!=u['id'],'不可更改自己的启用状态')
             change=dict(active=body['active'])
             action='启用账号' if body['active'] else '停用账号'
+        elif 'role' in body:
+            new_role=body['role']
+            check(new_role in ('admin','user'),'角色无效')
+            check(key!=u['id'],'不可更改自己的角色')
+            check(key!=sid,'不可更改首位超级管理员的角色',403)
+            change=dict(role=new_role)
+            action='设为管理员' if new_role=='admin' else '设为普通用户'
         else:
             change=dict(password=password(body))
             action='修改密码'
@@ -197,6 +204,24 @@ def change_user(key:str,body:dict,u=Depends(admin)):
         c.execute(delete(sessions).where(sessions.c.user_id==key))
         log(c,u['username'],action,row['username'])
         return public(one(c,users,key),sid)
+
+@app.delete('/api/admin/users/{key}')
+def delete_user(key:str,u=Depends(admin)):
+    with engine.begin() as c:
+        lock(c)
+        row=one(c,users,key)
+        check(row,'用户不存在',404)
+        sid=d.superadmin_id(c)
+        check(key!=u['id'],'不可删除当前登录账号')
+        check(key!=sid,'不可删除首位超级管理员',403)
+        uname=row['username']
+        c.execute(delete(sessions).where(sessions.c.user_id==key))
+        c.execute(update(projects).where(projects.c.owner==uname).values(owner=u['username']))
+        c.execute(update(files).where(files.c.owner==uname).values(owner=u['username']))
+        c.execute(update(jobs).where(jobs.c.owner==uname).values(owner=u['username']))
+        c.execute(delete(users).where(users.c.id==key))
+        log(c,u['username'],'删除账号',uname)
+        return {'ok':True,'deleted':uname}
 
 @app.get('/api/admin/logs')
 def audit(u=Depends(admin)):

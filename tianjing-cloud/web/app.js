@@ -1618,6 +1618,38 @@
       });
     };
 
+    const openDeleteUser = (u) => {
+      const delBtn = el("button", {
+        type: "button",
+        class: "btn btn-danger",
+        text: "确认删除",
+        onclick: async () => {
+          delBtn.disabled = true;
+          try {
+            await api(`/api/admin/users/${encodeURIComponent(u.id)}`, {
+              method: "DELETE",
+            });
+            toast(`已删除账号：${u.username}`);
+            closeModal();
+            await loadAllData();
+          } catch (err) {
+            toast(err.message || "删除失败", true);
+            delBtn.disabled = false;
+          }
+        },
+      });
+      openModal({
+        title: `删除账号 · ${u.username}`,
+        body: [
+          el("p", {
+            style: "margin:0;line-height:1.6",
+            text: `确认永久删除用户「${u.username}」吗？该账号名下的项目、文件和任务记录会自动转移至当前管理员名下，不会丢失数据。`,
+          }),
+        ],
+        foot: [el("button", { type: "button", class: "btn", text: "取消", onclick: closeModal }), delBtn],
+      });
+    };
+
     return el("div", { class: "card" }, [
       el("div", { class: "card-head" }, [
         el("h3", { class: "card-title" }, [icon("users", 15), el("span", { text: "用户权限管理" })]),
@@ -1636,8 +1668,10 @@
                   el("th", { text: "操作" }),
                 ]),
               ]),
-              el("tbody", {}, state.users.map((u) =>
-                el("tr", {}, [
+              el("tbody", {}, state.users.map((u) => {
+                const isProtected = Boolean((state.user && u.id === state.user.id) || u.superadmin);
+                const nextRole = u.role === "admin" ? "user" : "admin";
+                return el("tr", {}, [
                   el("td", {}, [el("strong", { text: u.username })]),
                   el("td", {}, [
                     el("span", {
@@ -1657,13 +1691,31 @@
                       el("button", {
                         type: "button",
                         class: "btn btn-sm",
+                        disabled: isProtected,
+                        text: u.role === "admin" ? "设为普通用户" : "设为管理员",
+                        onclick: async () => {
+                          try {
+                            await api(`/api/admin/users/${encodeURIComponent(u.id)}`, {
+                              method: "PATCH",
+                              json: { role: nextRole },
+                            });
+                            toast(`已将 ${u.username} ${nextRole === "admin" ? "设为管理员" : "设为普通用户"}`);
+                            await loadAllData();
+                          } catch (err) {
+                            toast(err.message || "更新角色失败", true);
+                          }
+                        },
+                      }),
+                      el("button", {
+                        type: "button",
+                        class: "btn btn-sm",
                         text: "重置密码",
                         onclick: () => openResetPassword(u),
                       }),
                       el("button", {
                         type: "button",
                         class: `btn btn-sm ${u.active ? "btn-danger" : "btn-primary"}`,
-                        disabled: state.user && u.id === state.user.id,
+                        disabled: isProtected,
                         text: u.active ? "停用" : "启用",
                         onclick: async () => {
                           try {
@@ -1678,10 +1730,17 @@
                           }
                         },
                       }),
+                      el("button", {
+                        type: "button",
+                        class: "btn btn-sm btn-danger",
+                        disabled: isProtected,
+                        text: "删除",
+                        onclick: () => openDeleteUser(u),
+                      }),
                     ]),
                   ]),
-                ]),
-              )),
+                ]);
+              })),
             ]),
           ]),
     ]);
