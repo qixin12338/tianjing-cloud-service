@@ -7,6 +7,7 @@ import math
 import os
 import re
 import threading
+import time
 import urllib.parse
 import urllib.request
 import zlib
@@ -34,6 +35,15 @@ _HTTPX_CLIENT = None
 _HTTPX_LOCK = threading.Lock()
 _ROW_POOL = ThreadPoolExecutor(max_workers=8, thread_name_prefix="tdt-row")
 _FLAT_DEM_PNG: bytes | None = None
+_TRANSPARENT_PNG: bytes | None = None
+_TDT_BLOCKED_UNTIL = 0.0
+
+_ARCGIS_WGS84 = {
+    "img": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    "vec": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    "ter": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+    "cia": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+}
 
 
 def _is_cloud_mode() -> bool:
@@ -111,31 +121,70 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+def _transparent_png() -> bytes:
+    global _TRANSPARENT_PNG
+    if _TRANSPARENT_PNG is None:
+        _TRANSPARENT_PNG = _png(Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0)))
+    return _TRANSPARENT_PNG
+
+
+def _fetch_arcgis_fallback(layer: str, z: int, x: int, y: int) -> tuple[bytes, str]:
+    """WGS84-aligned global CDN fallback when Tianditu WAF (HTTP 418) blocks overseas cloud IPs."""
+    if layer in ("cva", "cta"):
+        return _transparent_png(), "image/png"
+    tmpl = _ARCGIS_WGS84.get(layer)
+    if not tmpl:
+        raise ValueError("no fallback layer")
+    url = tmpl.format(z=z, x=x, y=y)
+    client = _get_httpx()
+    if client is not None:
+        resp = client.get(url, headers={"User-Agent": "Mozilla/5.0"})
+        if resp.status_code == 404 and layer == "cia":
+            return _transparent_png(), "image/png"
+        if resp.status_code != 200:
+            raise ValueError(f"fallback status {resp.status_code}")
+        raw = resp.content
+    else:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+            raw = resp.read(MAX_TILE + 1)
+    ct = _detect_image_content_type(raw)
+    if ct is None or len(raw) > MAX_TILE:
+        if layer == "cia":
+            return _transparent_png(), "image/png"
+        raise ValueError("invalid fallback image")
+    return raw, ct
+
+
 def _fetch_raw_tdt(layer, z, x, y, token, matrix="w") -> bytes:
+    global _TDT_BLOCKED_UNTIL
     allowed_hosts = {f"t{i}.tianditu.gov.cn" for i in range(8)}
     if _is_cloud_mode() and httpx is not None:
+        if time.time() < _TDT_BLOCKED_UNTIL:
+            raise ValueError("tianditu cloud cooldown after WAF 418")
         client = _get_httpx()
-        last_err: Exception | None = None
-        for attempt in range(3):
-            url = _url(layer, z, x, y, token, matrix, sub_offset=attempt * 3)
-            try:
-                resp = client.get(url)
-                if resp.status_code != 200:
-                    last_err = ValueError(f"upstream status {resp.status_code}")
-                    continue
-                u = urllib.parse.urlparse(str(resp.url))
-                if u.scheme != "https" or u.hostname not in allowed_hosts:
-                    raise ValueError("unexpected upstream origin")
-                raw = resp.content
-                if len(raw) > MAX_TILE:
-                    raise ValueError("tile too large")
-                if not raw:
-                    last_err = ValueError("empty tile")
-                    continue
-                return raw
-            except Exception as exc:
-                last_err = exc
-        raise last_err or ValueError("Tianditu fetch failed")
+        url = _url(layer, z, x, y, token, matrix, sub_offset=0)
+        resp = client.get(
+            url,
+            timeout=3.0,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+                "Referer": "https://lbs.tianditu.gov.cn/",
+                "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+            },
+        )
+        if resp.status_code in (403, 418):
+            _TDT_BLOCKED_UNTIL = time.time() + 300.0
+            raise ValueError(f"tianditu waf {resp.status_code}")
+        if resp.status_code != 200:
+            raise ValueError(f"upstream status {resp.status_code}")
+        u = urllib.parse.urlparse(str(resp.url))
+        if u.scheme != "https" or u.hostname not in allowed_hosts:
+            raise ValueError("unexpected upstream origin")
+        raw = resp.content
+        if not raw or len(raw) > MAX_TILE:
+            raise ValueError("invalid tile size")
+        return raw
 
     req = urllib.request.Request(_url(layer, z, x, y, token, matrix), headers={"User-Agent": "Tianjing/1.0", "Accept": "*/*"})
     opener = urllib.request.build_opener(_NoRedirect)
@@ -294,20 +343,25 @@ def handle_tianditu(handler, parsed):
             _send(handler, 200, payload, "image/png", "public, max-age=86400")
             return True
 
-        if cloud and not derived:
-            # Pass through raw JPEG/PNG bytes directly to avoid 10x PNG bloat & Render CPU saturation.
-            raw = _fetch_raw_tdt(layer, z, x, y, token, "w")
-            ct = _detect_image_content_type(raw)
-            if ct is None:
-                raise ValueError("invalid tile image")
-            _cache_put(cache_key, raw, ct)
-            _send(handler, 200, raw, ct, "public, max-age=86400")
+        if cloud:
+            try:
+                if not derived:
+                    raw = _fetch_raw_tdt(layer, z, x, y, token, "w")
+                    ct = _detect_image_content_type(raw)
+                    if ct is None:
+                        raise ValueError("invalid tile image")
+                    payload = raw
+                else:
+                    payload = _png(_resample(layer, z, x, y, token))
+                    ct = "image/png"
+            except Exception:
+                payload, ct = _fetch_arcgis_fallback(layer, z, x, y)
+            _cache_put(cache_key, payload, ct)
+            _send(handler, 200, payload, ct, "public, max-age=86400")
             return True
 
         im = _resample(layer, z, x, y, token) if derived else _fetch(layer, z, x, y, token)
         payload = _png(im)
-        if cloud:
-            _cache_put(cache_key, payload, "image/png")
         _send(handler, 200, payload, "image/png", "public, max-age=86400")
     except Exception:
         _send(handler, 502, {"error": "Tianditu tile unavailable"})
