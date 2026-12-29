@@ -51,8 +51,8 @@ def _get_httpx():
                 timeout=httpx.Timeout(12.0, connect=5.0),
                 limits=httpx.Limits(max_connections=64, max_keepalive_connections=32),
                 headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
-                    "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+                    "User-Agent": "Tianjing/1.0",
+                    "Accept": "*/*",
                 },
             )
         return _HTTPX_CLIENT
