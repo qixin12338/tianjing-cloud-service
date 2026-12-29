@@ -15,6 +15,17 @@ COUNTY=db.HOME.parent/'tianjing'/'.local-imagery'/'county.geojson'
 enabled=not db.PROD and (FRONT/'index.html').is_file() and STUDIO.is_dir()
 servers={}
 guard=threading.Lock()
+_shared_client=None
+
+def _client():
+    global _shared_client
+    if _shared_client is None or _shared_client.is_closed:
+        _shared_client=httpx.AsyncClient(
+            timeout=960,
+            trust_env=False,
+            limits=httpx.Limits(max_connections=128,max_keepalive_connections=48),
+        )
+    return _shared_client
 
 def legacy(path):
     return path.split('/',2)[1:2]==['studio'] or (path.startswith('/api/') and
@@ -68,26 +79,23 @@ async def forward(req:Request,user):
     headers={k:v for k,v in req.headers.items() if k in ('content-type','content-length','range','if-none-match') or k.startswith(('x-studio','x-aux-','x-tianjing','x-import-'))}
     headers.update({'origin':base,'sec-fetch-site':'same-origin','accept-encoding':'identity'})
     if secret:headers['x-bridge']=secret
-    client=httpx.AsyncClient(timeout=960,trust_env=False)
+    client=_client()
     try:
         request=client.build_request(req.method,base+path,params=req.query_params.multi_items(),headers=headers,
                                      content=req.stream() if req.method=='POST' else None)
         upstream=await client.send(request,stream=True)
     except ClientDisconnect:
-        await client.aclose()
         return JSONResponse({'ok':True},499)
     except httpx.HTTPError:
-        await client.aclose()
         return JSONResponse({'error':f'本机工作台连接失败，请检查 {port} 服务'},503)
     async def chunks():
         try:
             async for chunk in upstream.aiter_raw():yield chunk
         finally:
             await upstream.aclose()
-            await client.aclose()
     # Let the ASGI server frame the outgoing stream. HTTPX still validates
     # upstream Content-Length, including on partial downloads.
-    keep=('content-type','content-disposition','content-range','content-encoding','etag')
+    keep=('content-type','content-disposition','content-range','content-encoding','etag','cache-control')
     response={k:v for k,v in upstream.headers.items() if k in keep or k.startswith('x-')}
     return StreamingResponse(chunks(),status_code=upstream.status_code,headers=response)
 
