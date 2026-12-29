@@ -106,6 +106,11 @@ def _valid_token():
     return t if TOKEN.fullmatch(t) else None
 
 
+def _valid_browser_token():
+    t = os.environ.get("TIANDITU_BROWSER_TK", "").strip()
+    return t if TOKEN.fullmatch(t) else None
+
+
 def _url(layer, z, x, y, token, matrix="w", sub_offset=0):
     sub = (x + y + sub_offset) % 8
     if layer == "swdx":
@@ -298,7 +303,12 @@ def handle_tianditu(handler, parsed):
         _send(handler, 403, {"error": "same origin only"})
         return True
     if parsed.path == "/api/tdt/status":
-        _send(handler, 200, {"configured": _valid_token() is not None, "terrain": _valid_token() is not None})
+        tk = _valid_token()
+        btk = _valid_browser_token()
+        body = {"configured": tk is not None or btk is not None, "terrain": tk is not None or btk is not None}
+        if btk is not None:
+            body["browserTk"] = btk
+        _send(handler, 200, body)
         return True
     m = re.fullmatch(r"/api/tdt/([a-z0-9_]+)/([0-9]{1,2})/([0-9]{1,6})/([0-9]{1,6})\.png", parsed.path)
     if not m:

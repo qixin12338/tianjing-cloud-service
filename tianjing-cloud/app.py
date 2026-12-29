@@ -61,10 +61,14 @@ async def boundary(req:Request,next_call):
         except Exception:
             pass
     response=await next_call(req)
-    response.headers.update({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',
-        'Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"})
+    sec_headers={'X-Content-Type-Options':'nosniff',
+        'Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"}
+    if not (req.url.path.startswith('/api/tdt/') and response.status_code==200 and 'max-age=' in response.headers.get('cache-control','')):
+        sec_headers['Cache-Control']='no-store'
+    response.headers.update(sec_headers)
     if req.url.path=='/workspace' and bridge.enabled:
-        response.headers['Content-Security-Policy']="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' blob: data:; object-src 'none'; frame-ancestors 'none'"
+        response.headers['Referrer-Policy']='strict-origin-when-cross-origin'
+        response.headers['Content-Security-Policy']="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://*.tianditu.gov.cn; worker-src 'self' blob:; connect-src 'self' blob: data: https://*.tianditu.gov.cn; object-src 'none'; frame-ancestors 'none'"
     return response
 
 @app.exception_handler(RequestValidationError)
